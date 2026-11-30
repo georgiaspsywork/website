@@ -6,6 +6,8 @@ import SectionHeader from '../components/SectionHeader.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Button from '../components/Button.astro';
 import Photo from '../components/Photo.astro';
+import RuledList from '../components/RuledList.astro';
+import RuledRow from '../components/RuledRow.astro';
 import headshot from '../assets/images/georgia-red-dress-brick-window.webp';
 
 const services = [
@@ -128,6 +130,22 @@ const services = [
         ))
       }
     </div>
+  </Section>
+
+  {/* Results */}
+  <Section gutter="reading" class="flex flex-col gap-12">
+    <SectionHeader eyebrow="Results" title="What this has looked like in practice" />
+    <RuledList>
+      <RuledRow lead="Logistics" title="A logistics firm with a high number of incident reports">
+        I reviewed the working conditions behind the incidents. The review highlighted barriers to speaking up, administrative policies that were not working in practice, and fatigue risks for drivers. I delivered training in fatigue management and psychological safety, and restructured rotas and procedures. Reports of incidents and near misses rose at first, which I did not calculate but which was most likely down to psychological safety increasing. Within three months they had reduced by 30%. Sickness and turnover reduced by 25%.
+      </RuledRow>
+      <RuledRow lead="Asahi" title="Wellbeing and stress management workshops">
+        I delivered four workshops, each attended by 5 to 20 people. Of the 13 people who completed before-and-after surveys, 10 reported a higher wellbeing score afterwards. The group average increased from 57.8 to 61.8 out of 100.
+      </RuledRow>
+      <RuledRow lead="Education" title="University of Hertfordshire">
+        I delivered a wellbeing session for early career researchers. Of the 15 people who completed before-and-after surveys, five felt better able to manage the demands of their role, compared with one who felt less able. Five reported more confidence setting boundaries, compared with three who felt less confident.
+      </RuledRow>
+    </RuledList>
   </Section>
 
   {/* Closing call to action */}
