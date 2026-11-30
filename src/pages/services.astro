@@ -12,9 +12,18 @@ import headshot from '../assets/images/georgia-red-dress-brick-window.webp';
 
 const services = [
   {
+    id: 'leader-assessment',
+    title: 'Senior Leader Fatigue Assessment',
+    summary: 'A £120, one-hour assessment with senior leaders to discuss their business concerns with fatigue.',
+    what: 'A one-hour assessment with senior leaders to discuss their business concerns with fatigue. £120.',
+    listLabel: '',
+    list: [],
+    link: { label: 'Book a conversation', href: '/contact' },
+  },
+  {
     id: 'diagnostic',
     title: 'Fatigue Risk Diagnostic',
-    audience: "For organisations that suspect fatigue is a problem but don't know exactly where or why.",
+    summary: "For organisations that suspect fatigue is a problem but don't know exactly where or why.",
     what: 'A structured assessment of fatigue risk across your operation.',
     listLabel: 'Includes',
     list: [
@@ -29,7 +38,7 @@ const services = [
   {
     id: 'audit',
     title: 'Fatigue & Human Factors Audit',
-    audience: 'For organisations wanting a deeper assessment of how fatigue is being controlled.',
+    summary: 'For organisations wanting a deeper assessment of how fatigue is being controlled.',
     what: 'I review the system, looking at rota design, actual hours, overtime, on-call activity, recovery, workload, staffing, handovers, reporting, escalation, culture, incident investigation and management.',
     listLabel: 'Output',
     list: ['RAG-rated audit', 'Risk register', 'Control gaps', 'Improvement roadmap'],
@@ -37,7 +46,7 @@ const services = [
   {
     id: 'review',
     title: 'Shift, Rota & On-Call Review',
-    audience: 'What does the rota say, and what are people actually working?',
+    summary: 'What does the rota say, and what are people actually working?',
     what: 'I review planned versus real working patterns, then provide practical options for redesign. Particularly valuable in service operations.',
     listLabel: 'I look at',
     list: [
@@ -52,7 +61,7 @@ const services = [
   {
     id: 'training',
     title: 'Fatigue & Manager Training',
-    audience: 'Managing Fatigue in Operational Teams',
+    summary: 'Managing fatigue in operational teams. Managers learn how to identify fatigue risk, have fatigue conversations and escalate concerns.',
     what: 'Managers learn how to identify fatigue risk, have fatigue conversations, assess immediate operational risk, respond after disrupted on-call nights, escalate concerns, understand their responsibilities and distinguish individual tiredness from systemic fatigue risk.',
     listLabel: 'Three levels',
     list: ['Frontline awareness', 'Manager capability', 'Senior leader masterclass'],
@@ -60,7 +69,7 @@ const services = [
   {
     id: 'ai-workshop',
     title: 'The Human Behind the AI',
-    audience: 'A workshop for organisations introducing AI into shift-based teams.',
+    summary: 'A workshop for organisations introducing AI into shift-based teams.',
     what: [
       'AI can make tasks quicker, but what happens to the person doing the work?',
       'This interactive workshop explores how AI changes the jobs, decisions and demands around it. Participants will consider what AI removes from work, what it adds, and what people may be left to manage: checking outputs, monitoring systems, learning new processes, making difficult decisions and carrying accountability.',
@@ -70,19 +79,6 @@ const services = [
     listLabel: "My Human Impact Check looks at",
     list: ['Demand', 'Control', 'Clarity', 'Capability', 'Capacity', 'Accountability', 'Security', 'Recovery'],
     link: { label: 'Further reading: AI agents push humans out of the loop', href: '/sources#mitchell2026', note: "Mitchell, Ghosh & Passi (2026) argue that keeping a human in the loop doesn't guarantee effective oversight, and that extended AI use can erode the very skills people need to oversee it." },
-  },
-  {
-    id: 'change-fatigue',
-    title: 'Change Fatigue',
-    audience: 'A training session or workplace assessment.',
-    what: [
-      'Change can ask a lot of people, especially when new priorities, systems or ways of working keep arriving before they have had time to adjust.',
-      'This interactive workshop explores how ongoing change can affect people’s workload, attention, confidence and capacity. We’ll look at what may sit behind behaviours sometimes labelled as “resistance”, and consider how uncertainty, competing demands and limited recovery can shape people’s experience of change.',
-      'Through practical examples and discussion, participants will reflect on what change is asking of their teams, where pressure is building and how the working environment could better support people through it. They’ll leave with useful questions to bring into change conversations and planning.',
-      'The focus is on understanding the human impact of change and making the work around it more manageable.',
-    ],
-    listLabel: 'Includes',
-    list: [],
   },
 ];
 ---
@@ -106,27 +102,33 @@ const services = [
   {/* Services */}
   <Section id="services" tone="deep" class="flex scroll-mt-12 flex-col gap-14">
     <SectionHeader eyebrow="How I can help" title="Six ways to work together" tone="amber" />
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="grid grid-cols-1 items-start gap-8 md:grid-cols-2">
       {
         services.map((s, i) => (
-          <article id={s.id} class={`flex flex-col gap-6 rounded-sm border border-line-soft bg-surface p-[clamp(24px,3.5vw,40px)]${i === services.length - 1 && services.length % 2 === 1 ? ' md:col-span-2' : ''}`}>
-            <div class="flex flex-col gap-3">
+          <details id={s.id} class="group scroll-mt-12 rounded-sm border border-line-soft bg-surface">
+            <summary class="flex cursor-pointer list-none flex-col gap-4 p-[clamp(24px,3.5vw,40px)]">
               <Eyebrow tone="amber">{String(i + 1).padStart(2, '0')}</Eyebrow>
               <h3 class="text-title leading-title tracking-heading text-ink-bright">{s.title}</h3>
-              <p class="text-xl leading-body text-mint italic text-pretty">{s.audience}</p>
+              <p class="text-lg leading-prose text-pretty text-muted">{s.summary}</p>
+              <span class="text-lg text-mint">
+                <span class="group-open:hidden">Find out more +</span>
+                <span class="hidden group-open:inline">Close &minus;</span>
+              </span>
+            </summary>
+            <div class="flex flex-col gap-6 border-t border-line-soft p-[clamp(24px,3.5vw,40px)]">
+              <div class="flex flex-col gap-4">{(Array.isArray(s.what) ? s.what : [s.what]).map((para) => <p class="text-lg leading-prose text-pretty text-muted">{para}</p>)}</div>
+              {s.list.length > 0 && (
+              <div class="flex flex-col gap-3">
+                <Eyebrow tone="soft" size="xs">{s.listLabel}</Eyebrow>
+                <ul class="flex list-none flex-col border-b border-line *:border-t *:border-line">
+                  {s.list.map((item) => <li class="py-2.5 text-lg text-ink-soft">{item}</li>)}
+                </ul>
+              </div>
+              )}
+              {s.link?.note && <p class="text-lg leading-prose text-pretty text-muted">{s.link.note}</p>}
+              {s.link && <Button href={s.link.href} variant="underline">{s.link.label}</Button>}
             </div>
-            <div class="flex flex-col gap-4">{(Array.isArray(s.what) ? s.what : [s.what]).map((para) => <p class="text-lg leading-prose text-pretty text-muted">{para}</p>)}</div>
-            {s.list.length > 0 && (
-            <div class="flex flex-col gap-3">
-              <Eyebrow tone="soft" size="xs">{s.listLabel}</Eyebrow>
-              <ul class="flex list-none flex-col border-b border-line *:border-t *:border-line">
-                {s.list.map((item) => <li class="py-2.5 text-lg text-ink-soft">{item}</li>)}
-              </ul>
-            </div>
-            )}
-            {s.link && <p class="text-lg leading-prose text-pretty text-muted">{s.link.note}</p>}
-            {s.link && <Button href={s.link.href} variant="underline">{s.link.label}</Button>}
-          </article>
+          </details>
         ))
       }
     </div>
