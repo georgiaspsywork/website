@@ -190,6 +190,26 @@ import LeafIcon from './LeafIcon.astro';
       toggle.setAttribute('aria-expanded', String(open));
     });
 
+    // Pressing Back can bring up a saved copy of this page, with the old numbers. Refresh from what is stored.
+    const refresh = () => {
+      const latest = load();
+      state.pages = [...new Set([...state.pages, ...latest.pages])];
+      state.leaves = [...new Set([...state.leaves, ...latest.leaves])];
+      state.doneAt = latest.doneAt ?? state.doneAt;
+      leafEls.forEach((el) => {
+        if (!state.leaves.includes(el.dataset.leaf!)) return;
+        el.setAttribute('data-found', '');
+        el.setAttribute('aria-label', 'Leaf found');
+      });
+      render();
+    };
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) refresh();
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === KEY) refresh();
+    });
+
     render();
     root.hidden = false;
   }
