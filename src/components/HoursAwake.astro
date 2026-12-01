@@ -1,12 +1,17 @@
 ---
+import Chip from './Chip.astro';
 import { awakeLine, clockAfter } from '../lib/alertness';
 
-// Slider: how long someone has been awake, and what that is comparable to.
+// Two research points: how long someone has been awake, and what that is comparable to.
 interface Props {
-  start?: number; // initial hours awake
+  start?: 17 | 24; // initial hours awake
   wokeAt?: number; // hour of waking (24h clock)
 }
-const { start = 23, wokeAt = 7 } = Astro.props;
+const { start = 17, wokeAt = 7 } = Astro.props;
+const options = [
+  { hours: 17, level: '0.05%' },
+  { hours: 24, level: '0.10%' },
+];
 ---
 
 <section
@@ -19,19 +24,21 @@ const { start = 23, wokeAt = 7 } = Astro.props;
     <div class="flex flex-none flex-col gap-3.5">
       <span class="text-gauge leading-none tracking-numeral text-ink-bright tabular-nums" data-value>{start}</span>
       <span class="text-base text-on-brand-muted">
-        hours · woke at {String(wokeAt).padStart(2, '0')}:00, now <span data-clock>{clockAfter(wokeAt, start)}</span>
+        hours &middot; woke at {String(wokeAt).padStart(2, '0')}:00, now <span data-clock>{clockAfter(wokeAt, start)}</span>
       </span>
     </div>
     <div class="flex min-w-0 flex-[1_1_320px] flex-col gap-5.5">
-      <div class="flex flex-col gap-1">
-        <input type="range" min="17" max="24" step="1" value={start} aria-label="Hours awake" class="h-7 w-full accent-mint" data-input />
-        <div class="relative h-9 text-2xs tracking-label text-on-brand-muted uppercase tabular-nums" aria-hidden="true">
-          <span class="absolute left-0 flex flex-col items-start text-left"><span class="mb-1 h-2 w-px bg-on-brand-muted"></span><span>17 h</span><span>0.05%</span></span>
-          <span class="absolute right-0 flex flex-col items-end text-right"><span class="mb-1 h-2 w-px bg-on-brand-muted"></span><span>24 h</span><span>0.10%</span></span>
-        </div>
+      <div class="flex flex-wrap gap-3" role="group" aria-label="Hours awake">
+        {
+          options.map((o) => (
+            <Chip pressed={o.hours === start} data-hours={o.hours} class="text-on-brand-muted tabular-nums">
+              {o.hours} hours awake &middot; {o.level}
+            </Chip>
+          ))
+        }
       </div>
-      <p class="text-4xl leading-lead text-ink-bright text-pretty" data-line>{awakeLine(start)}</p>
-      <p class="text-sm text-on-brand-muted">Dawson &amp; Reid (1997): 40 adults, hand&ndash;eye coordination task. Drag to a typical night-shift finish. <a class="border-b border-on-brand-muted" href="/sources">Sources</a></p>
+      <p class="text-4xl leading-lead text-ink-bright text-pretty" data-line aria-live="polite">{awakeLine(start)}</p>
+      <p class="text-sm text-on-brand-muted">Dawson &amp; Reid (1997): 40 adults, hand&ndash;eye coordination task. Choose 17 or 24 hours. <a class="border-b border-on-brand-muted" href="/sources">Sources</a></p>
     </div>
   </div>
 </section>
@@ -40,13 +47,13 @@ const { start = 23, wokeAt = 7 } = Astro.props;
   import { awakeLine, clockAfter } from '../lib/alertness';
 
   document.querySelectorAll<HTMLElement>('[data-awake]').forEach((root) => {
-    const input = root.querySelector<HTMLInputElement>('[data-input]')!;
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-hours]');
     const value = root.querySelector('[data-value]')!;
     const clock = root.querySelector('[data-clock]')!;
     const line = root.querySelector('[data-line]')!;
     const wokeAt = Number(root.dataset.wokeAt);
 
-    // The section's background fades from white through grey to black as the hours go by.
+    // The section's background goes from white to black between the two options.
     const theme = getComputedStyle(document.documentElement);
     const rgb = (token: string) => {
       let hex = theme.getPropertyValue(token).trim().replace('#', '');
@@ -56,10 +63,11 @@ const { start = 23, wokeAt = 7 } = Astro.props;
     const mix = (from: number[], to: number[], amount: number) => from.map((v, i) => v + (to[i] - v) * amount);
     const day = rgb('--color-white');
     const night = rgb('--color-deep');
-    const min = Number(input.min);
-    const max = Number(input.max);
     const dark = `rgb(${rgb('--color-ink-dark').join(' ')})`;
     const light = `rgb(${rgb('--color-ink-bright').join(' ')})`;
+    const hoursList = [...buttons].map((b) => Number(b.dataset.hours));
+    const min = Math.min(...hoursList);
+    const max = Math.max(...hoursList);
     const paint = (hours: number) => {
       const t = (hours - min) / (max - min);
       const [r, g, b] = mix(day, night, t).map(Math.round);
@@ -71,42 +79,11 @@ const { start = 23, wokeAt = 7 } = Astro.props;
       value.textContent = String(hours);
       clock.textContent = clockAfter(wokeAt, hours);
       line.textContent = awakeLine(hours);
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.hours) === hours)));
       paint(hours);
     };
 
-    paint(Number(input.value));
-    let sweeping = false;
-    input.addEventListener('input', () => {
-      sweeping = false; // the visitor has taken over
-      show(Number(input.value));
-    });
-
-    // When the section scrolls into view, the day runs from morning to the starting hour, once.
-    // Skipped for people who prefer reduced motion.
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const finish = Number(input.value);
-      input.value = String(min);
-      show(min);
-      const seen = new IntersectionObserver(
-        (entries) => {
-          if (!entries.some((e) => e.isIntersecting)) return;
-          seen.disconnect();
-          sweeping = true;
-          const started = performance.now();
-          const duration = 3200;
-          const tick = (now: number) => {
-            if (!sweeping) return;
-            const t = Math.min((now - started) / duration, 1);
-            const hours = Math.round(min + (finish - min) * (1 - Math.pow(1 - t, 2)));
-            input.value = String(hours);
-            show(hours);
-            if (t < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        },
-        { threshold: 0.5 },
-      );
-      seen.observe(root);
-    }
+    buttons.forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.hours))));
+    paint(Number(root.querySelector<HTMLElement>('[aria-pressed="true"]')?.dataset.hours ?? min));
   });
 </script>
