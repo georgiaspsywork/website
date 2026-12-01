@@ -14,7 +14,7 @@ const { eyebrow, title, intro, class: extra } = Astro.props;
 const [before, circled, after] = title.split(/\{\{|\}\}/);
 ---
 
-<section class:list={['flex flex-col gap-6.5 px-gutter-reading pt-section-sm pb-section-sm', extra]}>
+<section class:list={['flex flex-col gap-5 px-gutter-reading pt-[clamp(40px,5vw,64px)] pb-[clamp(40px,5vw,64px)]', extra]}>
   <Eyebrow>{eyebrow}</Eyebrow>
   <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
     <slot name="mark" />
