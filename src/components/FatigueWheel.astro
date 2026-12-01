@@ -1,12 +1,10 @@
 ---
-import { withTerms } from '../lib/terms';
 import Eyebrow from './Eyebrow.astro';
 import Chip from './Chip.astro';
 import HiddenLeaf from './HiddenLeaf.astro';
 import { DRIVERS } from '../lib/drivers';
 
-// The 8-factor fatigue model as a wheel: tap a segment (or a name) to see what it covers and the first two findings from the
-// research. Every panel is in the page HTML; the script only shows one at a time. Data lives in src/lib/drivers.ts.
+// The 8-factor fatigue model as a wheel: tap a segment (or a name) to see what it covers. A taster only: the research itself is on the 8-factor model page. Every panel is in the page HTML; the script only shows one at a time. Data lives in src/lib/drivers.ts.
 interface Props {
   eyebrow?: string;
   title?: string;
@@ -15,7 +13,7 @@ interface Props {
 const {
   eyebrow = '03:00 · what drives fatigue',
   title = 'Fatigue has more than one cause',
-  intro = 'Working patterns are one of eight factors. Tap a segment to see what it covers and what the research says.',
+  intro = 'Working patterns are one of eight factors. Tap a segment to see what it covers.',
 } = Astro.props;
 
 // Eight 45-degree segments around a ring, starting at the top. Paths are worked out here, once, at build time.
@@ -88,16 +86,8 @@ const segments = DRIVERS.map((d, i) => {
               <p class="text-sm tracking-label text-amber uppercase">{s.covers}</p>
               <h3 class="text-4xl leading-heading font-normal text-ink-bright">{s.title}</h3>
             </div>
-            <ul class="flex list-none flex-col gap-5">
-              {s.findings.slice(0, 2).map((f) => (
-                <li class="flex flex-col gap-1.5">
-                  <p class="text-xl leading-body text-ink-soft text-pretty"><Fragment set:html={withTerms(f.text)} /></p>
-                  <span class="text-2xs tracking-label text-mint uppercase"><Fragment set:html={withTerms(f.kind)} /></span>
-                </li>
-              ))}
-            </ul>
             <div class="flex items-center gap-3">
-              <a class="self-start border-b border-mint text-lg text-mint" href="/fatigue-model">All the evidence for this factor</a>
+              <a class="self-start border-b border-mint text-lg text-mint" href="/fatigue-model">See the research on this factor</a>
               {s.id === 'workload' && <HiddenLeaf id="wheel" />}
             </div>
           </div>
