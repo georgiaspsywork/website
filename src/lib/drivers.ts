@@ -49,7 +49,7 @@ export const DRIVERS: Driver[] = [
     title: 'Handovers depend on clear information and a calm setting',
     findings: [
       { text: 'In critical care nurses, intrusions and distractions were linked to poorer handover quality. Standardised handover tools and training were named as facilitators (Abou Hashish et al., 2023).', kind: 'Survey of 201 nurses' },
-      { text: 'In shift workers, information was remembered better at 07:00 and 11:00 when it had been processed in depth as it was taken in (Galy et al., 2008).', kind: 'Study of shift workers' },
+      { text: 'In shift workers, information was remembered better at 07:00 and 11:00 when it had been processed in depth at the point of learning (Galy et al., 2008).', kind: 'Study of shift workers' },
       { text: 'A review of hybrid work leadership argues that unclear expectations and the lack of shared norms on responsiveness and availability undermine coordination in dispersed teams (Sharma et al., 2025).', kind: 'Conceptual review, not empirical' },
     ],
   },
