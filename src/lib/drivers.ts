@@ -1,5 +1,11 @@
 // The 8-factor fatigue model, one entry per factor. Each finding names its study type so the strength of the evidence is visible.
 // Citations match the references on the Sources page.
+// A factor can have an optional picture (shown beside its panel); factors without one simply show text.
+import type { ImageMetadata } from 'astro';
+import lowBattery from '../assets/images/low-battery.webp';
+import nightRoad from '../assets/images/night-road.webp';
+import tableDiscussion from '../assets/images/workshop-table-discussion.webp';
+import tableQuestion from '../assets/images/workshop-table-question.webp';
 
 export interface Finding {
   text: string;
@@ -13,11 +19,13 @@ export interface Driver {
   covers: string;
   title: string;
   findings: Finding[];
+  image?: { src: ImageMetadata; alt: string };
 }
 
 export const DRIVERS: Driver[] = [
   {
     id: 'sleep',
+    image: { src: lowBattery, alt: 'Illustration of a tired person bent over beside a nearly empty battery' },
     label: 'Sleep & recovery',
     covers: 'Quality, quantity and opportunity to recover.',
     title: 'Time awake and lost sleep build impairment',
@@ -43,6 +51,7 @@ export const DRIVERS: Driver[] = [
   },
   {
     id: 'coordination',
+    image: { src: tableDiscussion, alt: 'A workshop leader talking with participants seated round a table of printed sheets' },
     label: 'Coordination & clarity',
     covers: 'Unclear information, conflicting priorities, conflicting instructions, poor handovers.',
     title: 'Handovers depend on clear information and a calm setting',
@@ -74,6 +83,7 @@ export const DRIVERS: Driver[] = [
   },
   {
     id: 'patterns',
+    image: { src: nightRoad, alt: 'A road and seafront town at night, lit by street lights and car headlights' },
     label: 'Working patterns',
     covers: 'Shifts, on-call, overtime, unpredictability.',
     title: 'Night work, long shifts and long weeks carry measurable risk',
@@ -103,6 +113,7 @@ export const DRIVERS: Driver[] = [
   },
   {
     id: 'culture',
+    image: { src: tableQuestion, alt: 'A workshop participant speaking up at her table while colleagues listen' },
     label: 'Culture & management',
     covers: 'Psychological safety, support, ability to speak up.',
     title: 'How people are led shapes how safely they can work',

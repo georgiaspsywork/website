@@ -1,6 +1,7 @@
 ---
 import Chip from './Chip.astro';
 import { withTerms } from '../lib/terms';
+import Photo from './Photo.astro';
 import Eyebrow from './Eyebrow.astro';
 import { DRIVERS } from '../lib/drivers';
 
@@ -33,19 +34,26 @@ const {
   <div>
     {
       DRIVERS.map((d, i) => (
-        <div hidden={i !== 0} data-panel={d.id} class="flex max-w-[820px] flex-col gap-7 border-t border-line pt-8">
-          <div class="flex flex-col gap-2.5">
-            <p class="text-sm tracking-label text-amber uppercase">{d.covers}</p>
-            <h3 class="text-5xl leading-heading font-normal text-ink-bright">{d.title}</h3>
+        <div hidden={i !== 0} data-panel={d.id} class:list={['grid gap-8 border-t border-line pt-8', d.image ? 'max-w-[1100px] md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] md:gap-12' : 'max-w-[820px]']}>
+          <div class="flex flex-col gap-7">
+            <div class="flex flex-col gap-2.5">
+              <p class="text-sm tracking-label text-amber uppercase">{d.covers}</p>
+              <h3 class="text-5xl leading-heading font-normal text-ink-bright">{d.title}</h3>
+            </div>
+            <ul class="flex list-none flex-col gap-6">
+              {d.findings.map((f) => (
+                <li class="flex flex-col gap-1.5">
+                  <p class="text-xl leading-body text-ink-soft text-pretty"><Fragment set:html={withTerms(f.text)} /></p>
+                  <span class="text-2xs tracking-label text-mint uppercase"><Fragment set:html={withTerms(f.kind)} /></span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul class="flex list-none flex-col gap-6">
-            {d.findings.map((f) => (
-              <li class="flex flex-col gap-1.5">
-                <p class="text-xl leading-body text-ink-soft text-pretty"><Fragment set:html={withTerms(f.text)} /></p>
-                <span class="text-2xs tracking-label text-mint uppercase"><Fragment set:html={withTerms(f.kind)} /></span>
-              </li>
-            ))}
-          </ul>
+          {d.image && (
+            <div class="order-first md:order-none md:sticky md:top-8 md:self-start">
+              <Photo src={d.image.src} alt={d.image.alt} ratio="4/3" sizes="(min-width: 768px) 320px, 100vw" />
+            </div>
+          )}
         </div>
       ))
     }
