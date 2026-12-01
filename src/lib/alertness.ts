@@ -6,7 +6,7 @@ export const pad = (n: number) => String(n).padStart(2, '0');
 export function awakeLine(hours: number): string {
   if (hours >= 24) return 'After 24 hours awake: performance is like having a blood alcohol level of about 0.10%, above the drink-drive limit in England and Wales.';
   if (hours >= 17) return 'After 17 hours awake: performance is like having a blood alcohol level of 0.05%, the drink-drive limit in Scotland.';
-  return 'Impairment builds the longer someone is awake. The first research point is at 17 hours.';
+  return 'Impairment builds the longer someone is awake. In this research it reached the level of the drink-drive limit in Scotland (0.05%) at about 17 hours.';
 }
 
 /** Clock time after waking at `wokeAt` and being awake for `hours`. */
