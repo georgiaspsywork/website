@@ -2,7 +2,7 @@
 import LeafIcon from './LeafIcon.astro';
 
 // A small, optional progress bar in the corner of every page. It fills as someone explores the site: half for the pages they
-// have opened and half for the leaves (HiddenLeaf) they have found. Progress is kept in the visitor's own browser only;
+// have read down to about 70% and half for the leaves (HiddenLeaf) they have found. Progress is kept in the visitor's own browser only;
 // nothing is sent or tracked anywhere. Change what counts in the script below (PAGES) and add leaves with <HiddenLeaf id="..." />.
 ---
 
@@ -89,10 +89,6 @@ import LeafIcon from './LeafIcon.astro';
     const details = q('#progress-details');
 
     const section = location.pathname.replace(/\.html$/, '').split('/').filter(Boolean)[0] ?? '';
-    if (PAGES.includes(section) && !state.pages.includes(section)) {
-      state.pages.push(section);
-      save(state);
-    }
 
     const render = (message = '') => {
       const pages = state.pages.filter((p) => PAGES.includes(p)).length;
@@ -210,7 +206,25 @@ import LeafIcon from './LeafIcon.astro';
       if (event.key === KEY) refresh();
     });
 
+    // A page counts as explored once the visitor has scrolled about 70% of the way down it
+    // (a page short enough to see almost all at once counts straight away).
+    const READ_DEPTH = 0.7;
+    const countPage = () => {
+      if (!PAGES.includes(section) || state.pages.includes(section)) return;
+      const seen = window.scrollY + window.innerHeight;
+      if (seen < READ_DEPTH * document.documentElement.scrollHeight) return;
+      state.pages.push(section);
+      save(state);
+      render();
+      window.removeEventListener('scroll', countPage);
+      window.removeEventListener('resize', countPage);
+    };
+    window.addEventListener('scroll', countPage, { passive: true });
+    window.addEventListener('resize', countPage);
+    window.addEventListener('load', countPage);
+
     render();
     root.hidden = false;
+    countPage();
   }
 </script>
