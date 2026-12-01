@@ -25,7 +25,6 @@ export const DRIVERS: Driver[] = [
       { text: 'After 17 hours awake, performance on a hand-eye coordination task matched a blood alcohol level of 0.05%. After 24 hours it matched about 0.10% (Dawson & Reid, 1997).', kind: 'Experiment, 40 adults' },
       { text: 'Night workers’ day sleep is often lighter, shorter and more easily disturbed, which can build a sleep debt (HSE, n.d.).', kind: 'Regulator guidance' },
       { text: 'Proper work and rest scheduling and good sleep habits are of primary importance for managing alertness (Caldwell et al., 2008).', kind: 'Review' },
-      { text: 'Employer programmes to improve sleep are mostly education. Most report better self-reported sleep, but the evidence is weak (Redeker et al., 2019).', kind: 'Systematic review' },
       { text: 'Most of 55 experts agreed that standard sleep hygiene advice needs tailoring for shift workers, in part because it can contradict fatigue management advice such as daytime napping. They agreed 18 tailored practices, which have not yet been tested for effectiveness (Shriane et al., 2023).', kind: 'Expert consensus (Delphi)' },
     ],
   },
@@ -50,7 +49,6 @@ export const DRIVERS: Driver[] = [
     findings: [
       { text: 'In critical care nurses, intrusions and distractions were linked to poorer handover quality. Standardised handover tools and training were named as facilitators (Abou Hashish et al., 2023).', kind: 'Survey of 201 nurses' },
       { text: 'In shift workers, information was remembered better at 07:00 and 11:00 when it had been processed in depth at the point of learning (Galy et al., 2008).', kind: 'Study of shift workers' },
-      { text: 'A review of hybrid work leadership argues that unclear expectations and the lack of shared norms on responsiveness and availability undermine coordination in dispersed teams (Sharma et al., 2025).', kind: 'Conceptual review, not empirical' },
     ],
   },
   {
@@ -82,11 +80,9 @@ export const DRIVERS: Driver[] = [
     findings: [
       { text: 'Injury risk was about 36% higher on night shifts than on morning shifts, and about 36% higher by the fourth night in a block than on the first (Fischer et al., 2017).', kind: 'Meta-analysis' },
       { text: 'Injury risk was higher on shifts longer than 12 hours (relative risk 1.34), and highest when rest breaks came less often than every four hours or lasted under 30 minutes (Fischer et al., 2017).', kind: 'Meta-analysis' },
-      { text: 'Working more than 12 hours a day was linked to a higher risk of safety incidents (relative risk 1.24), though the certainty of the evidence was low (Matre et al., 2021).', kind: 'Meta-analysis, low certainty' },
       { text: 'An estimated 488 million people, 8.9% of the world population, worked 55 hours or more a week in 2016. Long hours were linked to an estimated 745,194 deaths from heart disease and stroke (Pega et al., 2021).', kind: 'WHO/ILO modelling' },
       { text: 'In a randomised trial across 66 hospital units, a schedule that halved short daily rest periods (under 11 hours between shifts) led to a smaller rise in sickness absence days than the usual schedule (incidence rate ratio 0.56) (Djupedal et al., 2025).', kind: 'Cluster randomised trial, 811 workers' },
       { text: 'In hospitals where nurses reported schedules with long work hours, pneumonia deaths were more likely (odds ratio 1.42), as they were where nurses reported little time away from work (odds ratio 1.24), after accounting for staffing (Trinkoff et al., 2011).', kind: 'Cross-sectional, 633 nurses, 71 hospitals' },
-      { text: 'In 2007 the International Agency for Research on Cancer classified shift work that involves circadian disruption as a probable human carcinogen (group 2A), on limited human evidence. A 2011 working group report called for clearer definitions of shift work in future studies (Stevens et al., 2011).', kind: 'Working group report' },
       { text: 'In interviews with 55 night-shift union members, recovery time after nights was often not built into rosters and ate into days off (Moore & Ballardie, 2024).', kind: 'Interviews, 55 workers' },
       { text: 'Workers often drove home after night shifts, some for over two hours, and reported traffic accidents or near misses (Moore & Ballardie, 2024).', kind: 'Interviews, 55 workers' },
       { text: 'Intensive care nurses in Cambodia working 24-hour shifts described exhaustion and care left undone (Koy et al., 2020).', kind: 'Focus groups, 30 nurses' },
