@@ -7,7 +7,7 @@ interface Props {
   start?: 17 | 24; // initial hours awake
   wokeAt?: number; // hour of waking (24h clock)
 }
-const { start = 17, wokeAt = 7 } = Astro.props;
+const { start = 17, wokeAt = 4 } = Astro.props;
 const options = [
   { hours: 17, level: '0.05%' },
   { hours: 24, level: '0.10%' },
