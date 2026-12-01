@@ -1,0 +1,11 @@
+---
+import { withTerms } from '../lib/terms';
+// A word with a hover/tap meaning inside running text. The meaning comes from src/data/glossary.ts.
+// Use it as <Term word="human factors" /> where the word appears in a sentence.
+interface Props {
+  word: string;
+}
+const { word } = Astro.props;
+---
+
+<Fragment set:html={withTerms(word)} />

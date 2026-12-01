@@ -9,4 +9,5 @@ export const GLOSSARY: Record<string, string> = {
   'working memory': 'The mental notepad you use to hold and work with information for a few seconds, such as remembering a phone number while you dial it.',
   'momentary fatigue': 'Tiredness felt at a particular moment, such as in the middle of a task, rather than the general tiredness that builds up over days or weeks.',
   'safety climate': 'How people in a workplace feel about safety there, such as whether it’s treated as a priority and whether they feel able to speak up about problems.',
+  'human factors': 'The study of how people interact with their work, tools and surroundings, so that work can be designed to keep people safe and effective.',
 };

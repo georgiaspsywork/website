@@ -13,7 +13,7 @@ export function withTerms(text: string): string {
   const at = match.index;
   return (
     escape(text.slice(0, at)) +
-    `<span class="group relative cursor-help font-bold text-amber underline decoration-dotted underline-offset-4" tabindex="0">${escape(word)}<span role="tooltip" class="absolute bottom-full left-0 z-10 mb-2 hidden w-64 max-w-[80vw] rounded-xs border border-brand-edge bg-brand-deep p-3 text-sm leading-body font-normal tracking-normal text-ink-bright normal-case group-hover:block group-focus:block">${escape(meaning)}</span></span>` +
+    `<span class="group relative cursor-help font-bold text-amber underline decoration-dotted underline-offset-4" tabindex="0">${escape(word)}<span role="tooltip" class="absolute bottom-full left-0 z-10 mb-2 hidden w-64 max-w-[80vw] rounded-xs border border-brand-edge bg-brand-deep p-3 text-sm leading-body font-normal tracking-normal text-ink-bright normal-case not-italic group-hover:block group-focus:block">${escape(meaning)}</span></span>` +
     escape(text.slice(at + word.length))
   );
 }
