@@ -1,15 +1,5 @@
 // The 8-factor fatigue model, one entry per factor. Each finding names its study type so the strength of the evidence is visible.
 // Citations match the references on the Sources page.
-// A factor can have an optional picture (shown beside its panel); factors without one simply show text.
-import type { ImageMetadata } from 'astro';
-import cognitivePic from '../assets/images/illus-cognitive.webp';
-import coordinationPic from '../assets/images/illus-coordination.webp';
-import workloadPic from '../assets/images/illus-workload.webp';
-import emotionalPic from '../assets/images/illus-emotional.webp';
-import patternsPic from '../assets/images/illus-patterns.webp';
-import physicalPic from '../assets/images/illus-physical.webp';
-import culturePic from '../assets/images/illus-culture.webp';
-import sleepPic from '../assets/images/illus-sleep.webp';
 
 export interface Finding {
   text: string;
@@ -23,13 +13,11 @@ export interface Driver {
   covers: string;
   title: string;
   findings: Finding[];
-  image?: { src: ImageMetadata; alt: string };
 }
 
 export const DRIVERS: Driver[] = [
   {
     id: 'sleep',
-    image: { src: sleepPic, alt: 'Illustration of a tired person bent over beside a nearly empty battery' },
     label: 'Sleep & recovery',
     covers: 'Quality, quantity and opportunity to recover.',
     title: 'Time awake and lost sleep build impairment',
@@ -42,7 +30,6 @@ export const DRIVERS: Driver[] = [
   },
   {
     id: 'cognitive',
-    image: { src: cognitivePic, alt: 'Illustration of a person at a laptop with a thought cloud full of turning gears' },
     label: 'Cognitive demand',
     covers: 'Concentration, decision-making, task switching.',
     title: 'The work itself can tire people, not just when it happens',
@@ -56,7 +43,6 @@ export const DRIVERS: Driver[] = [
   },
   {
     id: 'coordination',
-    image: { src: coordinationPic, alt: 'Illustration of two colleagues handing over a clipboard while their speech bubbles point in opposite directions' },
     label: 'Coordination & clarity',
     covers: 'Unclear information, conflicting priorities, conflicting instructions, poor handovers.',
     title: 'Handovers depend on clear information and a calm setting',
@@ -67,7 +53,6 @@ export const DRIVERS: Driver[] = [
   },
   {
     id: 'workload',
-    image: { src: workloadPic, alt: 'Illustration of a person reaching up beside a tall stack of paperwork, with an alarm clock ticking' },
     label: 'Workload & staffing',
     covers: 'Too much work for the capacity available.',
     title: 'Too much work for the people available',
@@ -79,7 +64,6 @@ export const DRIVERS: Driver[] = [
   },
   {
     id: 'emotional',
-    image: { src: emotionalPic, alt: 'Illustration of a stressed person holding their head, beside a cracked heart under a rain cloud' },
     label: 'Emotional demands',
     covers: 'High pressure, customer facing, care, trauma exposure.',
     title: 'Anxiety and pressure affect safety-critical communication',
@@ -90,7 +74,6 @@ export const DRIVERS: Driver[] = [
   },
   {
     id: 'patterns',
-    image: { src: patternsPic, alt: 'Illustration of a person beside a large clock, a crescent moon and a shift calendar' },
     label: 'Working patterns',
     covers: 'Shifts, on-call, overtime, unpredictability.',
     title: 'Night work, long shifts and long weeks carry measurable risk',
@@ -107,7 +90,6 @@ export const DRIVERS: Driver[] = [
   },
   {
     id: 'physical',
-    image: { src: physicalPic, alt: 'Illustration of a person straining to lift a heavy box, with sweat drops' },
     label: 'Physical demands',
     covers: 'Repetitive, strenuous or prolonged activity.',
     title: 'Physical effort is part of the picture',
@@ -121,7 +103,6 @@ export const DRIVERS: Driver[] = [
   },
   {
     id: 'culture',
-    image: { src: culturePic, alt: 'Illustration of one person speaking with a speech bubble while two colleagues listen and one is given a tick' },
     label: 'Culture & management',
     covers: 'Psychological safety, support, ability to speak up.',
     title: 'How people are led shapes how safely they can work',
