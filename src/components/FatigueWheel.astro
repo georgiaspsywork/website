@@ -1,17 +1,14 @@
 ---
-import Eyebrow from './Eyebrow.astro';
 import Chip from './Chip.astro';
 import HiddenLeaf from './HiddenLeaf.astro';
 import { DRIVERS } from '../lib/drivers';
 
 // The 8-factor fatigue model as a wheel: tap a segment (or a name) to see what it covers. A taster only: the research itself is on the 8-factor model page. Every panel is in the page HTML; the script only shows one at a time. Data lives in src/lib/drivers.ts.
 interface Props {
-  eyebrow?: string;
   title?: string;
   intro?: string;
 }
 const {
-  eyebrow = '03:00 · what drives fatigue',
   title = 'Fatigue has more than one cause',
   intro = 'Working patterns are one of eight factors. Tap a segment to see what it covers.',
 } = Astro.props;
@@ -39,15 +36,14 @@ const segments = DRIVERS.map((d, i) => {
 });
 ---
 
-<section class="flex flex-col gap-10 px-gutter pt-section-sm pb-section" data-wheel>
+<section class="flex flex-col gap-6 px-gutter py-12" data-wheel>
   <div class="flex max-w-[820px] flex-col gap-4.5">
-    <Eyebrow>{eyebrow}</Eyebrow>
     <h2 class="text-title-lg leading-title tracking-heading">{title}</h2>
     <p class="text-xl leading-body text-ink-soft text-pretty">{intro}</p>
   </div>
 
-  <div class="grid items-center gap-x-10 gap-y-10 lg:grid-cols-3">
-      <svg viewBox="0 0 400 400" class="mx-auto w-full max-w-[420px] lg:order-2 lg:max-w-none" role="group" aria-label="The eight factors that drive fatigue">
+  <div class="grid items-center gap-x-10 gap-y-6 lg:grid-cols-3">
+      <svg viewBox="0 0 400 400" class="mx-auto w-full max-w-[340px] lg:order-2" role="group" aria-label="The eight factors that drive fatigue">
         {
           segments.map((s, i) => (
             <g
