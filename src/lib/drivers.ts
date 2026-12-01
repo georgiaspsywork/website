@@ -71,7 +71,7 @@ export const DRIVERS: Driver[] = [
     title: 'Anxiety and pressure affect safety-critical communication',
     findings: [
       { text: 'In critical care nurses, anxiety and time stress were linked to poorer handover quality (Abou Hashish et al., 2023).', kind: 'Survey of 201 nurses' },
-      { text: 'In a study of 96 ward nurses, momentary fatigue was explained by the task being done, how demanding and rewarding it felt, and the nurse’s level of emotional exhaustion (Fernández-Castro et al., 2017).', kind: 'Cohort study, 96 nurses' },
+      { text: 'In a study of 96 ward nurses, momentary fatigue was linked to which task they were doing, how demanding and rewarding it felt, and the nurse’s level of emotional exhaustion (Fernández-Castro et al., 2017).', kind: 'Cohort study, 96 nurses' },
     ],
   },
   {
