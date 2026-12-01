@@ -33,7 +33,7 @@ const {
   <div>
     {
       DRIVERS.map((d, i) => (
-        <div hidden={i !== 0} data-panel={d.id} class="flex max-w-[820px] flex-col gap-7 border-t border-line pt-8">
+        <div hidden={i !== 0} id={d.id} data-panel={d.id} class="flex max-w-[820px] flex-col gap-7 border-t border-line pt-8">
           <div class="flex flex-col gap-2.5">
             <p class="text-sm tracking-label text-amber uppercase">{d.covers}</p>
             <h3 class="text-5xl leading-heading font-normal text-ink-bright">{d.title}</h3>
@@ -59,11 +59,20 @@ const {
   document.querySelectorAll<HTMLElement>('[data-drivers]').forEach((root) => {
     const chips = root.querySelectorAll<HTMLButtonElement>('[data-driver]');
     const panels = root.querySelectorAll<HTMLElement>('[data-panel]');
-    chips.forEach((chip) =>
-      chip.addEventListener('click', () => {
-        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-        panels.forEach((p) => (p.hidden = p.dataset.panel !== chip.dataset.driver));
-      }),
-    );
+    const select = (id: string | undefined) => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.driver === id)));
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+    };
+    chips.forEach((chip) => chip.addEventListener('click', () => select(chip.dataset.driver)));
+
+    // Arriving from the Home page wheel with e.g. /fatigue-model#emotional opens that factor.
+    const fromLink = () => {
+      const id = location.hash.slice(1);
+      if (!id || ![...chips].some((c) => c.dataset.driver === id)) return;
+      select(id);
+      root.querySelector('[role="group"]')?.scrollIntoView({ block: 'start' });
+    };
+    fromLink();
+    window.addEventListener('hashchange', fromLink);
   });
 </script>

@@ -87,7 +87,7 @@ const segments = DRIVERS.map((d, i) => {
               <h3 class="text-4xl leading-heading font-normal text-ink-bright">{s.title}</h3>
             </div>
             <div class="flex items-center gap-3">
-              <a class="self-start border-b border-mint text-lg text-mint" href="/fatigue-model">See the research on this factor</a>
+              <a class="self-start border-b border-mint text-lg text-mint" href={`/fatigue-model#${s.id}`}>See the research on this factor</a>
               {s.id === 'workload' && <HiddenLeaf id="wheel" />}
             </div>
           </div>
