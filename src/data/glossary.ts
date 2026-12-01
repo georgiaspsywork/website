@@ -7,4 +7,5 @@ export const GLOSSARY: Record<string, string> = {
   'circadian low': 'The point in the body’s 24-hour clock, usually in the early hours of the morning, when alertness is at its lowest.',
   'discrimination task': 'A test where you have to tell two similar things apart, for example deciding which of two shapes or sounds is different. The harder the version, the more alike they are.',
   'working memory': 'The mental notepad you use to hold and work with information for a few seconds, such as remembering a phone number while you dial it.',
+  recall: 'Bringing information back to mind from memory, such as remembering what you were told earlier without looking it up.',
 };
