@@ -5,7 +5,6 @@ import type { ImageMetadata } from 'astro';
 import lowBattery from '../assets/images/low-battery.webp';
 import nightRoad from '../assets/images/night-road.webp';
 import tableDiscussion from '../assets/images/workshop-table-discussion.webp';
-import tableQuestion from '../assets/images/workshop-table-question.webp';
 
 export interface Finding {
   text: string;
@@ -113,7 +112,6 @@ export const DRIVERS: Driver[] = [
   },
   {
     id: 'culture',
-    image: { src: tableQuestion, alt: 'A workshop participant speaking up at her table while colleagues listen' },
     label: 'Culture & management',
     covers: 'Psychological safety, support, ability to speak up.',
     title: 'How people are led shapes how safely they can work',
