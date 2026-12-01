@@ -5,4 +5,5 @@ export const GLOSSARY: Record<string, string> = {
   delphi: 'A method where a panel of experts answer questions in rounds, seeing the group’s overall answers each time, until they reach agreement.',
   'sleep debt': 'The shortfall that builds up when you regularly get less sleep than you need.',
   'circadian low': 'The point in the body’s 24-hour clock, usually in the early hours of the morning, when alertness is at its lowest.',
+  'discrimination task': 'A test where you have to tell two similar things apart, for example deciding which of two shapes or sounds is different. The harder the version, the more alike they are.',
 };
