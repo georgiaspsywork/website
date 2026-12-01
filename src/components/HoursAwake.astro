@@ -26,8 +26,8 @@ const { start = 23, wokeAt = 7 } = Astro.props;
       <div class="flex flex-col gap-1">
         <input type="range" min="8" max="24" step="1" value={start} aria-label="Hours awake" class="h-7 w-full accent-mint" data-input />
         <div class="relative h-9 text-2xs tracking-label text-on-brand-muted uppercase tabular-nums" aria-hidden="true">
-          <span class="absolute left-[56%] flex -translate-x-1/2 flex-col text-center"><span>17 h</span><span>0.05%</span></span>
-          <span class="absolute right-0 flex flex-col text-right"><span>24 h</span><span>0.10%</span></span>
+          <span class="absolute left-[56%] flex -translate-x-1/2 flex-col items-center text-center"><span class="mb-1 h-2 w-px bg-on-brand-muted"></span><span>17 h</span><span>0.05%</span></span>
+          <span class="absolute right-0 flex flex-col items-end text-right"><span class="mb-1 h-2 w-px bg-on-brand-muted"></span><span>24 h</span><span>0.10%</span></span>
         </div>
       </div>
       <p class="text-4xl leading-lead text-ink-bright text-pretty" data-line>{awakeLine(start)}</p>
