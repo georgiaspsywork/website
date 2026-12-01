@@ -70,7 +70,13 @@ const {
       const id = location.hash.slice(1);
       if (!id || ![...chips].some((c) => c.dataset.driver === id)) return;
       select(id);
-      root.querySelector('[role="group"]')?.scrollIntoView({ block: 'start' });
+      // The panel has an id so the link is valid, but keep the page at the top rather than jumping down to it.
+      // The browser jumps to the id once it has loaded, so move back up afterwards.
+      const top = () => window.scrollTo(0, 0);
+      top();
+      requestAnimationFrame(top);
+      setTimeout(top, 50);
+      window.addEventListener('load', () => setTimeout(top, 0), { once: true });
     };
     fromLink();
     window.addEventListener('hashchange', fromLink);
