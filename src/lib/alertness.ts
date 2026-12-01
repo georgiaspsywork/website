@@ -4,8 +4,8 @@ export const pad = (n: number) => String(n).padStart(2, '0');
 
 /** Hours-awake slider: what that many hours without sleep is comparable to (Dawson & Reid, Nature, 1997). */
 export function awakeLine(hours: number): string {
-  if (hours >= 24) return 'After 24 hours awake: performance like a blood alcohol level of about 0.10%, above the drink-drive limit in England and Wales.';
-  if (hours >= 17) return 'After 17 hours awake: performance like a blood alcohol level of 0.05%, the drink-drive limit in Scotland.';
+  if (hours >= 24) return 'After 24 hours awake: performance is like having a blood alcohol level of about 0.10%, above the drink-drive limit in England and Wales.';
+  if (hours >= 17) return 'After 17 hours awake: performance is like having a blood alcohol level of 0.05%, the drink-drive limit in Scotland.';
   return 'Impairment builds the longer someone is awake. The first research point is at 17 hours.';
 }
 
