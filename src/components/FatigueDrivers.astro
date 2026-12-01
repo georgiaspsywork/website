@@ -1,5 +1,6 @@
 ---
 import Chip from './Chip.astro';
+import { withTerms } from '../lib/terms';
 import Eyebrow from './Eyebrow.astro';
 import { DRIVERS } from '../lib/drivers';
 
@@ -40,8 +41,8 @@ const {
           <ul class="flex list-none flex-col gap-6">
             {d.findings.map((f) => (
               <li class="flex flex-col gap-1.5">
-                <p class="text-xl leading-body text-ink-soft text-pretty">{f.text}</p>
-                <span class="text-2xs tracking-label text-mint uppercase">{f.kind}</span>
+                <p class="text-xl leading-body text-ink-soft text-pretty"><Fragment set:html={withTerms(f.text)} /></p>
+                <span class="text-2xs tracking-label text-mint uppercase"><Fragment set:html={withTerms(f.kind)} /></span>
               </li>
             ))}
           </ul>

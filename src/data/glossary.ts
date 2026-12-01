@@ -1,0 +1,8 @@
+// Words with a short plain-English meaning that shows on hover (or tap). Add a line here and the word
+// is picked up wherever a component runs its text through `withTerms` (src/lib/terms.ts).
+export const GLOSSARY: Record<string, string> = {
+  'sleep hygiene': 'Everyday habits that help you sleep well, such as regular sleep times, avoiding caffeine late in the day, and a dark, quiet bedroom.',
+  delphi: 'A method where a panel of experts answer questions in rounds, seeing the group’s overall answers each time, until they reach agreement.',
+  'sleep debt': 'The shortfall that builds up when you regularly get less sleep than you need.',
+  'circadian low': 'The point in the body’s 24-hour clock, usually in the early hours of the morning, when alertness is at its lowest.',
+};

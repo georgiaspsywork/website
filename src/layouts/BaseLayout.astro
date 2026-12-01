@@ -31,5 +31,20 @@ const { title, description, footer } = Astro.props;
     </main>
     <SiteFooter {...footer} />
     <GameProgress />
+    <script>
+      // Keeps the hover/tap meaning boxes (see src/lib/terms.ts) inside the screen.
+      const keepOnScreen = (event: Event) => {
+        const word = (event.target as HTMLElement).closest<HTMLElement>('[tabindex="0"]');
+        const tip = word?.querySelector<HTMLElement>('[role="tooltip"]');
+        if (!tip) return;
+        tip.style.left = '';
+        requestAnimationFrame(() => {
+          const over = tip.getBoundingClientRect().right - (window.innerWidth - 16);
+          if (over > 0) tip.style.left = `${-over}px`;
+        });
+      };
+      document.addEventListener('mouseover', keepOnScreen);
+      document.addEventListener('focusin', keepOnScreen);
+    </script>
   </body>
 </html>
