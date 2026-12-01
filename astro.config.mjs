@@ -1,17 +1,20 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  // The live address. Used for each page's canonical link and for sitemap.xml.
+  site: 'https://www.georgiaspsywork.com',
   output: 'static',
   // about.html, articles/<slug>.html ... Cloudflare Pages serves these at /about, /articles/<slug>.
   build: { format: 'file' },
   trailingSlash: 'never',
   compressHTML: true,
 
-  integrations: [mdx()],
+  integrations: [mdx(), sitemap()],
   vite: { plugins: [tailwindcss()] },
 
   // Source Serif 4, self-hosted from src/assets/fonts. Astro fingerprints the files,

@@ -12,6 +12,9 @@ interface Props {
 }
 
 const { title, description, footer } = Astro.props;
+
+// Clean address for search engines: /about, /articles/some-slug, and / for the home page.
+const cleanPath = Astro.url.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '') || '/';
 ---
 
 <!doctype html>
@@ -20,6 +23,7 @@ const { title, description, footer } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="canonical" href={new URL(cleanPath, Astro.site).href} />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <Font cssVariable="--font-source-serif" preload />
