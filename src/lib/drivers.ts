@@ -9,7 +9,7 @@ import emotionalPic from '../assets/images/illus-emotional.webp';
 import patternsPic from '../assets/images/illus-patterns.webp';
 import physicalPic from '../assets/images/illus-physical.webp';
 import culturePic from '../assets/images/illus-culture.webp';
-import lowBattery from '../assets/images/low-battery.webp';
+import sleepPic from '../assets/images/illus-sleep.webp';
 
 export interface Finding {
   text: string;
@@ -29,7 +29,7 @@ export interface Driver {
 export const DRIVERS: Driver[] = [
   {
     id: 'sleep',
-    image: { src: lowBattery, alt: 'Illustration of a tired person bent over beside a nearly empty battery' },
+    image: { src: sleepPic, alt: 'Illustration of a tired person bent over beside a nearly empty battery' },
     label: 'Sleep & recovery',
     covers: 'Quality, quantity and opportunity to recover.',
     title: 'Time awake and lost sleep build impairment',
