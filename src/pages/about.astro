@@ -79,10 +79,10 @@ const timeline = [
 ];
 
 const principles = [
-  { stamp: '22:00', title: 'I go on shift', detail: 'I speak to people on nights, not just at head office in daylight hours.' },
-  { stamp: '02:00', title: 'I look at the system', detail: 'Rotas, handovers, workload and tools first. Individual resilience last.' },
-  { stamp: '04:00', title: 'I put a number on it', detail: 'Turnover, absence and risk, costed in terms your board already uses.' },
-  { stamp: '06:00', title: 'I hand over properly', detail: 'Changes your team can run without me, and a clear way to tell if they worked.' },
+  { title: 'I go on shift', detail: 'I speak to people on nights, not just at head office in daylight hours.' },
+  { title: 'I look at the system', detail: 'Rotas, handovers, workload and tools first. Individual resilience last.' },
+  { title: 'I put a number on it', detail: 'Turnover, absence and risk, costed in terms your board already uses.' },
+  { title: 'I hand over properly', detail: 'Changes your team can run without me, and a clear way to tell if they worked.' },
 ];
 
 const credentials = [
@@ -162,7 +162,7 @@ const credentials = [
     <StepGrid>
       {
         principles.map((item) => (
-          <Step stamp={item.stamp} title={item.title} variant="time">
+          <Step title={item.title}>
             {item.detail}
           </Step>
         ))
