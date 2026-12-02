@@ -4,7 +4,7 @@ import Chip from './Chip.astro';
 // Filter chips + a count, wrapped around a list of items. Items opt in with data-filter-item and data-category
 // (ArticleRow and ResourceCard do this). Filtering happens in the browser; every item is in the page HTML.
 interface Props {
-  options: string[]; // category chips, "All" is added first
+  options: string[]; // category chips, "All" is added first; leave empty for no chips
   noun: string; // singular, for the count: "article" -> "7 articles"
   total: number;
   class?: string;
@@ -16,9 +16,13 @@ const { options, noun, total, class: extra, barClass, pageSize } = Astro.props;
 
 <section class:list={['flex flex-col', extra]} data-filter-group data-noun={noun} data-page-size={pageSize}>
   <div class:list={['flex flex-wrap items-center justify-between gap-x-10 gap-y-5', barClass]}>
-    <div class="flex flex-wrap gap-2.5">
-      {['All', ...options].map((option) => <Chip pressed={option === 'All'} data-filter={option}>{option}</Chip>)}
-    </div>
+    {
+      options.length > 0 && (
+        <div class="flex flex-wrap gap-2.5">
+          {['All', ...options].map((option) => <Chip pressed={option === 'All'} data-filter={option}>{option}</Chip>)}
+        </div>
+      )
+    }
     <span class="text-base text-subtle tabular-nums" data-count>{total} {noun}{total === 1 ? '' : 's'}</span>
   </div>
   <slot />

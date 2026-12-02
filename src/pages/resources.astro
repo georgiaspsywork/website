@@ -14,7 +14,6 @@ const library = (await getCollection('resources', ({ data }) => !data.draft)).so
 );
 const featured = library.find((r) => r.data.featured);
 const listed = library.filter((r) => r !== featured);
-const types = ['Tool', 'Video', 'Template', 'Guide', 'Pack'].filter((t) => library.some((r) => r.data.type === t));
 ---
 
 <BaseLayout
@@ -53,7 +52,7 @@ const types = ['Tool', 'Video', 'Template', 'Guide', 'Pack'].filter((t) => libra
 
   {/* Library */}
   <FilterGroup
-    options={types}
+    options={[]}
     noun="resource"
     total={listed.length}
     class="gap-9 px-gutter pb-section"
