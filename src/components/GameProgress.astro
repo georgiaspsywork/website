@@ -20,10 +20,15 @@ import LeafIcon from './LeafIcon.astro';
     class="flex w-full cursor-pointer items-center gap-3 px-3.5 py-2.5 text-left text-sm"
   >
     <LeafIcon class="size-5 flex-none text-mint group-data-[done]:text-amber" />
-    <span class="relative h-1.5 w-24 flex-none overflow-hidden rounded-xs bg-line" role="progressbar" aria-label="Exploration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-explore-track>
-      <span class="absolute inset-y-0 left-0 bg-mint transition-[width] duration-500 motion-reduce:transition-none" data-explore-fill style="width:0%"></span>
+    <span class="flex min-w-0 flex-col gap-1.5">
+      <span class="font-semibold text-ink">Explore for 10% off</span>
+      <span class="flex items-center gap-3">
+        <span class="relative h-1.5 w-24 flex-none overflow-hidden rounded-xs bg-line" role="progressbar" aria-label="Exploration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-explore-track>
+          <span class="absolute inset-y-0 left-0 bg-mint transition-[width] duration-500 motion-reduce:transition-none" data-explore-fill style="width:0%"></span>
+        </span>
+        <span class="tabular-nums text-muted" data-explore-count>0 of 0 leaves</span>
+      </span>
     </span>
-    <span class="tabular-nums text-muted" data-explore-percent>0%</span>
   </button>
   <div id="progress-details" hidden class="relative flex flex-col gap-1.5 border-t border-line py-3 pr-10 pl-3.5 text-sm text-muted">
     <button
@@ -34,9 +39,10 @@ import LeafIcon from './LeafIcon.astro';
     >
       <svg viewBox="0 0 16 16" aria-hidden="true" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 8h10" /></svg>
     </button>
+    <p class="text-ink" data-explore-intro>A little game while you&rsquo;re here. Read the pages and find the <span data-explore-total>5</span> hidden leaves. Reach 100% and you get 10% off your first project.</p>
     <p>Pages explored: <span class="tabular-nums text-ink" data-explore-pages>0 of 0</span></p>
-    <p>Leaves found: <span class="tabular-nums text-ink" data-explore-leaves>0 of 0</span></p>
-    <p class="text-subtle" data-explore-hint>Leaves from the logo are hidden around the site.</p>
+    <p>Progress: <span class="tabular-nums text-ink" data-explore-percent>0%</span></p>
+    <p class="text-subtle" data-explore-hint>The leaves look like the one in my logo. Click one when you spot it.</p>
     <p class="text-amber" data-explore-done hidden>You found everything. Thank you for exploring. Mention Website10 on your call for 10% off your first project, until <span data-explore-expiry>30 days from today</span>.</p>
   </div>
   <p class="sr-only" role="status" aria-live="polite" data-explore-live></p>
@@ -79,9 +85,11 @@ import LeafIcon from './LeafIcon.astro';
     const fill = q('[data-explore-fill]');
     const track = q('[data-explore-track]');
     const percentEl = q('[data-explore-percent]');
+    const countEl = q('[data-explore-count]');
     const pagesEl = q('[data-explore-pages]');
-    const leavesEl = q('[data-explore-leaves]');
+    const introEl = q('[data-explore-intro]');
     const hintEl = q('[data-explore-hint]');
+    q('[data-explore-total]').textContent = String(totalLeaves);
     const doneEl = q('[data-explore-done]');
     const expiryEl = q('[data-explore-expiry]');
     const live = q('[data-explore-live]');
@@ -100,7 +108,7 @@ import LeafIcon from './LeafIcon.astro';
       track.setAttribute('aria-valuenow', String(pct));
       percentEl.textContent = `${pct}%`;
       pagesEl.textContent = `${pages} of ${PAGES.length}`;
-      leavesEl.textContent = `${found} of ${totalLeaves}`;
+      countEl.textContent = `${found} of ${totalLeaves} leaves`;
       const done = pct >= 100;
       if (done) {
         // The offer lasts 30 days from the moment this visitor finished everything.
@@ -112,6 +120,7 @@ import LeafIcon from './LeafIcon.astro';
       }
       doneEl.hidden = !done;
       hintEl.hidden = done;
+      introEl.hidden = done;
       root.toggleAttribute('data-done', done);
       fill.classList.toggle('bg-amber', done);
       fill.classList.toggle('bg-mint', !done);
@@ -143,7 +152,7 @@ import LeafIcon from './LeafIcon.astro';
       });
     });
 
-    // The first time someone scrolls down the page, the panel pops up for a few seconds to say what to do, then tucks away.
+    // When someone first arrives, the panel pops up for a few seconds to say what to do, then tucks away.
     // Once per visit (not on every page), and never once they have found everything.
     const SEEN = 'gpw-explore-hint';
     const seenHint = () => {
@@ -153,9 +162,7 @@ import LeafIcon from './LeafIcon.astro';
         return false;
       }
     };
-    const onScroll = () => {
-      if (window.scrollY < 200) return;
-      window.removeEventListener('scroll', onScroll);
+    const showIntro = () => {
       if (seenHint() || root.hasAttribute('data-done') || !details.hidden) return;
       try {
         sessionStorage.setItem(SEEN, '1');
@@ -168,9 +175,9 @@ import LeafIcon from './LeafIcon.astro';
       closeTimer = setTimeout(() => {
         details.hidden = true;
         toggle.setAttribute('aria-expanded', 'false');
-      }, 6000);
+      }, 10000);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
+    setTimeout(showIntro, 1500);
 
     q<HTMLButtonElement>('[data-explore-close]').addEventListener('click', () => {
       clearTimeout(closeTimer);
