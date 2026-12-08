@@ -254,7 +254,7 @@
   }
 }
 
-/* Looping pencil scribble (PencilScribble): draws, holds, fades, repeats. */
+/* Looping pencil lines (PencilScribble): a pencil writes each line in turn, they hold, fade, and it repeats. */
 @layer components {
   .pencil-scribble {
     .scribble-line {
@@ -264,13 +264,35 @@
       stroke-linejoin: round;
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
-      animation: scribble-draw 8s ease-in-out infinite;
     }
 
     .scribble-pencil {
       opacity: 0;
       offset-rotate: 0deg;
-      animation: scribble-move 8s ease-in-out infinite;
+    }
+
+    .scribble-line-1 {
+      animation: scribble-draw-1 10s infinite;
+    }
+
+    .scribble-pencil-1 {
+      animation: scribble-move-1 10s infinite;
+    }
+
+    .scribble-line-2 {
+      animation: scribble-draw-2 10s infinite;
+    }
+
+    .scribble-pencil-2 {
+      animation: scribble-move-2 10s infinite;
+    }
+
+    .scribble-line-3 {
+      animation: scribble-draw-3 10s infinite;
+    }
+
+    .scribble-pencil-3 {
+      animation: scribble-move-3 10s infinite;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -286,45 +308,49 @@
   }
 }
 
-@keyframes scribble-draw {
-  0% {
-    stroke-dashoffset: 1;
-    opacity: 1;
-  }
-  50% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  88% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
+@keyframes scribble-draw-1 {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  0% { stroke-dashoffset: 1; opacity: 1; animation-timing-function: ease-in-out; }
+  32% { stroke-dashoffset: 0; opacity: 1; }
+  92% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
-@keyframes scribble-move {
-  0% {
-    offset-distance: 0%;
-    opacity: 0;
-  }
-  3% {
-    opacity: 1;
-  }
-  50% {
-    offset-distance: 100%;
-    opacity: 1;
-  }
-  58% {
-    offset-distance: 100%;
-    opacity: 0;
-  }
-  100% {
-    offset-distance: 100%;
-    opacity: 0;
-  }
+@keyframes scribble-move-1 {
+  0% { offset-distance: 0%; opacity: 0; }
+  1% { offset-distance: 0%; opacity: 1; animation-timing-function: ease-in-out; }
+  32% { offset-distance: 100%; opacity: 1; }
+  34%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes scribble-draw-2 {
+  0%, 35% { stroke-dashoffset: 1; opacity: 1; }
+  35% { stroke-dashoffset: 1; opacity: 1; animation-timing-function: ease-in-out; }
+  67% { stroke-dashoffset: 0; opacity: 1; }
+  92% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes scribble-move-2 {
+  0%, 35% { offset-distance: 0%; opacity: 0; }
+  36% { offset-distance: 0%; opacity: 1; animation-timing-function: ease-in-out; }
+  67% { offset-distance: 100%; opacity: 1; }
+  69%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes scribble-draw-3 {
+  0%, 70% { stroke-dashoffset: 1; opacity: 1; }
+  70% { stroke-dashoffset: 1; opacity: 1; animation-timing-function: ease-in-out; }
+  88% { stroke-dashoffset: 0; opacity: 1; }
+  92% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes scribble-move-3 {
+  0%, 70% { offset-distance: 0%; opacity: 0; }
+  71% { offset-distance: 0%; opacity: 1; animation-timing-function: ease-in-out; }
+  88% { offset-distance: 100%; opacity: 1; }
+  90%, 100% { offset-distance: 100%; opacity: 0; }
 }
 
 @keyframes pencil-draw {

@@ -1,18 +1,24 @@
 ---
-// A pencil that writes a few calm, flowing lines of handwriting in amber, then fades and starts again. Sits beside a PageHero headline (slot="aside").
-// Pure CSS (see .pencil-scribble in global.css); with reduced motion the scribble is simply there, with no pencil.
-const d =
-  'M 20 50 Q 27.0 32.0, 34.0 50 Q 41.0 72.2, 48.0 50 Q 55.0 24.9, 62.0 50 Q 69.0 76.0, 76.0 50 Q 83.0 25.5, 90.0 50 Q 97.0 71.1, 104.0 50 Q 111.0 33.3, 118.0 50 Q 125.0 62.8, 132.0 50 Q 139.0 39.6, 146.0 50 Q 153.0 60.2, 160.0 50 Q 167.0 37.6, 174.0 50 Q 181.0 66.2, 188.0 50 Q 195.0 29.5, 202.0 50 Q 209.0 74.1, 216.0 50 Q 223.0 24.1, 230.0 50 Q 237.0 75.4, 244.0 50 M 20 100 Q 27.0 82.0, 34.0 100 Q 41.0 122.2, 48.0 100 Q 55.0 74.9, 62.0 100 Q 69.0 126.0, 76.0 100 Q 83.0 75.5, 90.0 100 Q 97.0 121.1, 104.0 100 Q 111.0 83.3, 118.0 100 Q 125.0 112.8, 132.0 100 Q 139.0 89.6, 146.0 100 Q 153.0 110.2, 160.0 100 Q 167.0 87.6, 174.0 100 Q 181.0 116.2, 188.0 100 Q 195.0 79.5, 202.0 100 Q 209.0 124.1, 216.0 100 Q 223.0 74.1, 230.0 100 Q 237.0 125.4, 244.0 100 M 20 150 Q 27.0 132.0, 34.0 150 Q 41.0 172.2, 48.0 150 Q 55.0 124.9, 62.0 150 Q 69.0 176.0, 76.0 150 Q 83.0 125.5, 90.0 150 Q 97.0 171.1, 104.0 150 Q 111.0 133.3, 118.0 150 Q 125.0 162.8, 132.0 150 Q 139.0 139.6, 146.0 150';
+// A pencil that writes three calm, flowing lines of handwriting in amber, one after another, then fades and starts again.
+// Sits beside a PageHero headline (slot="aside"). Pure CSS (see .pencil-scribble in global.css); each line has its own pencil.
+// With reduced motion the lines are simply there, with no pencil.
+const lines = [
+  'M 20 50 Q 27.0 32.0, 34.0 50 Q 41.0 72.2, 48.0 50 Q 55.0 24.9, 62.0 50 Q 69.0 76.0, 76.0 50 Q 83.0 25.5, 90.0 50 Q 97.0 71.1, 104.0 50 Q 111.0 33.3, 118.0 50 Q 125.0 62.8, 132.0 50 Q 139.0 39.6, 146.0 50 Q 153.0 60.2, 160.0 50 Q 167.0 37.6, 174.0 50 Q 181.0 66.2, 188.0 50 Q 195.0 29.5, 202.0 50 Q 209.0 74.1, 216.0 50 Q 223.0 24.1, 230.0 50 Q 237.0 75.4, 244.0 50',
+  'M 20 100 Q 27.0 82.0, 34.0 100 Q 41.0 122.2, 48.0 100 Q 55.0 74.9, 62.0 100 Q 69.0 126.0, 76.0 100 Q 83.0 75.5, 90.0 100 Q 97.0 121.1, 104.0 100 Q 111.0 83.3, 118.0 100 Q 125.0 112.8, 132.0 100 Q 139.0 89.6, 146.0 100 Q 153.0 110.2, 160.0 100 Q 167.0 87.6, 174.0 100 Q 181.0 116.2, 188.0 100 Q 195.0 79.5, 202.0 100 Q 209.0 124.1, 216.0 100 Q 223.0 74.1, 230.0 100 Q 237.0 125.4, 244.0 100',
+  'M 20 150 Q 27.0 132.0, 34.0 150 Q 41.0 172.2, 48.0 150 Q 55.0 124.9, 62.0 150 Q 69.0 176.0, 76.0 150 Q 83.0 125.5, 90.0 150 Q 97.0 171.1, 104.0 150 Q 111.0 133.3, 118.0 150 Q 125.0 162.8, 132.0 150 Q 139.0 139.6, 146.0 150',
+];
 ---
 
 <svg class="pencil-scribble pointer-events-none hidden h-auto w-64 flex-none overflow-visible lg:block" viewBox="0 0 260 180" aria-hidden="true">
-  <path class="scribble-line" pathLength="1" d={d} />
-  <g class="scribble-pencil" style={`offset-path:path('${d}')`}>
-    <g transform="rotate(38)">
-      <path d="M0 0L-5 -13L5 -13Z" class="fill-amber-soft" />
-      <path d="M0 0L-1.6 -4.2L1.6 -4.2Z" class="fill-ground" />
-      <rect x="-5" y="-40" width="10" height="27" class="fill-amber" />
-      <rect x="-5" y="-45" width="10" height="5" class="fill-muted" />
+  {lines.map((d, i) => <path class={`scribble-line scribble-line-${i + 1}`} pathLength="1" d={d} />)}
+  {lines.map((d, i) => (
+    <g class={`scribble-pencil scribble-pencil-${i + 1}`} style={`offset-path:path('${d}')`}>
+      <g transform="rotate(38)">
+        <path d="M0 0L-5 -13L5 -13Z" class="fill-amber-soft" />
+        <path d="M0 0L-1.6 -4.2L1.6 -4.2Z" class="fill-ground" />
+        <rect x="-5" y="-40" width="10" height="27" class="fill-amber" />
+        <rect x="-5" y="-45" width="10" height="5" class="fill-muted" />
+      </g>
     </g>
-  </g>
+  ))}
 </svg>
