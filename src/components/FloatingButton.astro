@@ -1,0 +1,15 @@
+---
+import Button from './Button.astro';
+
+// A button that floats in the bottom-right corner of every page (added once, in BaseLayout).
+// It is left out of the Contact page itself, where it would point back at the same place.
+const onContact = Astro.url.pathname.replace(/\/$/, '').replace(/\.html$/, '') === '/contact';
+---
+
+{
+  !onContact && (
+    <div class="fixed right-4 bottom-4 z-40 max-w-[calc(100vw-2rem)]">
+      <Button href="/contact" variant="primary" class="block shadow-stack-1">Talk it through with me</Button>
+    </div>
+  )
+}
