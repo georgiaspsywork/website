@@ -259,18 +259,18 @@
   .pencil-scribble {
     .scribble-line {
       @apply fill-none stroke-amber;
-      stroke-width: 2px;
+      stroke-width: 2.5px;
       stroke-linecap: round;
       stroke-linejoin: round;
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
-      animation: scribble-draw 9s linear infinite;
+      animation: scribble-draw 8s ease-in-out infinite;
     }
 
     .scribble-pencil {
       opacity: 0;
       offset-rotate: 0deg;
-      animation: scribble-move 9s linear infinite;
+      animation: scribble-move 8s ease-in-out infinite;
     }
 
     @media (prefers-reduced-motion: reduce) {
