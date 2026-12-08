@@ -3,7 +3,7 @@ import Eyebrow from './Eyebrow.astro';
 import PencilCircle from './PencilCircle.astro';
 // Opening block of a page: eyebrow, big headline (wrap a word in <em> for the italic emphasis), intro paragraph.
 // Wrap the part to circle in {{double braces}} and it gets the hand-drawn pencil circle.
-// Optional slot="mark" puts a small logo or icon to the left of the headline.
+// Optional slot="mark" puts a small logo or icon to the left of the headline; slot="aside" puts something (e.g. PencilScribble) to the right of it.
 interface Props {
   eyebrow: string;
   title: string; // may contain <em>
@@ -23,6 +23,7 @@ const [before, circled, after] = title.split(/\{\{|\}\}/);
       {circled && <PencilCircle><Fragment set:html={circled} /></PencilCircle>}
       {after && <Fragment set:html={after} />}
     </h1>
+    <slot name="aside" />
   </div>
   {intro && <p class="max-w-[32em] text-lead leading-snug text-muted text-pretty">{intro}</p>}
   <slot />

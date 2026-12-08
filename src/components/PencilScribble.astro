@@ -1,0 +1,18 @@
+---
+// A pencil that scribbles in amber, then fades and starts again. Sits beside a PageHero headline (slot="aside").
+// Pure CSS (see .pencil-scribble in global.css); with reduced motion the scribble is simply there, with no pencil.
+const d =
+  'M 30 128 C 50 90, 70 40, 84 28 C 98 20, 96 100, 112 122 C 126 138, 138 40, 152 30 C 166 24, 164 104, 180 124 C 192 138, 204 52, 214 40 C 224 30, 224 96, 232 112 M 38 142 C 90 134, 150 150, 226 138';
+---
+
+<svg class="pencil-scribble pointer-events-none hidden h-auto w-64 flex-none overflow-visible lg:block" viewBox="0 0 260 170" aria-hidden="true">
+  <path class="scribble-line" pathLength="1" d={d} />
+  <g class="scribble-pencil" style={`offset-path:path('${d}')`}>
+    <g transform="rotate(38)">
+      <path d="M0 0L-5 -13L5 -13Z" class="fill-amber-soft" />
+      <path d="M0 0L-1.6 -4.2L1.6 -4.2Z" class="fill-ground" />
+      <rect x="-5" y="-40" width="10" height="27" class="fill-amber" />
+      <rect x="-5" y="-45" width="10" height="5" class="fill-muted" />
+    </g>
+  </g>
+</svg>

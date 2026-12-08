@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import PencilScribble from '../components/PencilScribble.astro';
 import FilterGroup from '../components/FilterGroup.astro';
 import ArticleRow from '../components/ArticleRow.astro';
 import NewsletterBand from '../components/NewsletterBand.astro';
@@ -27,7 +28,9 @@ const rest = all.filter((a) => a !== lead);
     eyebrow="Articles · notes from the night shift"
     title="Writing on fatigue, change and the <em>design of work.</em>"
     intro="Short, practical pieces for operations leaders. What the research says, what I see on site, and what to do about it on Monday."
-  />
+  >
+    <PencilScribble slot="aside" />
+  </PageHero>
 
   {/* Lead article */}
   {
