@@ -35,8 +35,8 @@ const cleanPath = Astro.url.pathname.replace(/(^|\/)index\.html$/, '$1').replace
       <slot />
     </main>
     <SiteFooter {...footer} />
-    <GameProgress />
     <FloatingButton />
+    <GameProgress />
     <script>
       // Keeps the hover/tap meaning boxes (see src/lib/terms.ts) inside the screen.
       const keepOnScreen = (event: Event) => {

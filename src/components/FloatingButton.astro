@@ -8,7 +8,7 @@ const onContact = Astro.url.pathname.replace(/\/$/, '').replace(/\.html$/, '') =
 
 {
   !onContact && (
-    <div class="fixed right-4 bottom-4 z-40 max-w-[calc(100vw-2rem)]">
+    <div class="fixed right-4 bottom-24 z-40 sm:bottom-4 max-w-[calc(100vw-2rem)]">
       <Button href="/contact" variant="primary" class="block shadow-stack-1">Talk it through with me</Button>
     </div>
   )
