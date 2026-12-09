@@ -1,38 +1,143 @@
 ---
 title: "Human error is where the investigation *starts*"
-dek: "Blaming the person closest to an incident feels like action, but it rarely stops the next one. Here is a better question to ask first."
+dek: "Blaming the person closest to an incident feels like action, but it rarely stops the next one. What decades of research say about error, blame and learning, and a better first question to ask."
 date: 2026-06-16
 topic: Human Factors
-readMinutes: 5
+readMinutes: 13
 image: ../../assets/images/article-garden-black-coat.webp
 imageAlt: Georgia in a long black coat standing in a garden with autumn leaves, with a metal gazebo behind her
+references: ['reason1990', 'reason1997', 'reason2000', 'reason2006', 'dekker2014', 'edmondson1996', 'edmondson1999', 'marx2001', 'hollnagel2014', 'kecklund2016', 'hse2023']
 ---
 
 import Callout from '../../components/Callout.astro';
 import PullQuote from '../../components/PullQuote.astro';
 
-After an incident, the first answer is often "human error". Someone missed a step, ignored a warning or took a shortcut. It is quick to write down and it gives the report a clear ending.
+After an incident, the first answer is often "human error". Someone missed a step, ignored a warning or took a shortcut. The phrase is quick to write down, it gives the report a clear ending, and it points at a person who can be retrained, moved or disciplined. It feels like action.
 
-The trouble is that it explains very little. If a task can be got wrong by a capable person on an ordinary day, then the task, the tools or the conditions deserve a look too.
+The trouble is that it explains very little. If a task can be got wrong by a capable, trained person on an ordinary day, then the task, the tools, the information and the conditions all deserve a look as well. If they are not examined, the same conditions will be waiting for the next person, who will be just as capable and just as trained.
 
-## Ask why it made sense
+This article sets out what the research says about why people make errors, why blame gets in the way of learning, and how to run a review that finds something you can actually fix. It also deals with the fair worry that this approach means nobody is ever accountable. It does not, and the final sections explain why.
 
-People rarely act against their own judgement. At the time, the step they took usually seemed reasonable given what they could see, what they had been told and how much pressure they were under.
+## Two ways of looking at the same event
 
-So a more useful first question is not "who got it wrong?" but "why did that make sense at the time?" The answers point at things that can actually be changed: unclear displays, conflicting priorities, missing information, tired people at the end of a long run.
+In a widely cited paper in the BMJ, James Reason set out two approaches to human error. The first he called the person approach. It focuses on the errors of individuals and blames them for forgetfulness, inattention, carelessness or poor motivation. Its natural remedies are naming, blaming and retraining. The second he called the system approach. Its starting point is that humans are fallible and errors are to be expected, even in the best organisations. In this view errors are consequences rather than causes, and they have their origins in the conditions people work in (Reason, 2000).
+
+Reason made the contrast in one memorable line: we cannot change the human condition, but we can change the conditions under which humans work (Reason, 2000). The practical force of that sentence is that one half of it is within your control and the other is not. Telling people to be more careful tries to change something about people that has never changed. Redesigning the task, the display or the shift pattern changes something that can be changed.
+
+Sidney Dekker later gave the same distinction a sharper edge, contrasting an old view of human error, in which error is the cause of an accident, with a new view, in which error is a symptom of deeper trouble in the system (Dekker, 2014). In the old view, the investigation ends when a human contribution is found. In the new view, finding a human contribution is where the investigation begins.
+
+<Callout label="In short">Treat an error as a symptom to be explained, not a cause to be punished. The explanation is where the useful fixes are.</Callout>
+
+## Why "why did that make sense?" is the better first question
+
+People rarely act against their own judgement. At the time of an incident, the step they took usually seemed reasonable given what they could see, what they had been told, what they were trying to achieve and how much pressure they were under. Dekker calls this local rationality: people do things that make sense to them, given their goals, their understanding of the situation and their focus of attention at that moment (Dekker, 2014).
+
+That is easy to forget afterwards, because the investigator has something the person involved did not have: the outcome. Knowing how the story ends makes the warning signs look obvious and the right choice look easy. This is hindsight bias, and it is one of the main reasons that reviews drift towards blame. Everything that was ambiguous at the time looks clear in the report.
+
+A more useful starting point is to put the outcome to one side and ask what the situation looked like from inside. What was on the display? What had the person been told at handover? What else was competing for their attention? Which goals were pulling in different directions, such as speed against thoroughness? What would a sensible colleague have done in the same position with the same information?
+
+Asked in this way, the same event often changes character. Imagine an operator who skips a check after a long run of nights. Read from outside, it looks like carelessness. Read from inside, it may turn out that the check sits at a point in the task where the display gives no feedback, that it was routinely skipped without consequence by others, that the shift was short staffed, and that the person was in the later stages of a night when alertness is naturally low. Each of those is something an organisation can change. None of them would have been found by asking who was at fault.
+
+## What kinds of error are there?
+
+It helps to be precise about what is being described, because different kinds of error call for different responses. Reason's (1990) classic analysis distinguishes between slips, lapses and mistakes. Slips are failures of attention during an action that was correctly planned, such as pressing the wrong button on a panel where the buttons look alike. Lapses are failures of memory, such as forgetting to return to a job that was interrupted. Mistakes are failures of planning or judgement, where the action goes as intended but the intention was wrong, perhaps because the person had an incomplete or inaccurate picture of the situation.
+
+Each calls for a different fix. Slips respond to design: clearer controls, better layout, forcing functions that make the wrong action hard. Lapses respond to cues and records: checklists, reminders, visible markers for unfinished work. Mistakes respond to information and training: making sure people have the right picture and the right knowledge when they need it. In none of these is telling people to concentrate harder a serious remedy.
+
+Reason also separated errors from violations, where a person knowingly departs from a rule or procedure. Many violations turn out to be driven by the same forces as errors: procedures that do not fit the real task, targets that cannot be met by following the rules, or workarounds that have been tolerated for years. They are not always reckless acts, and treating them as such misses what they are telling you about the work.
+
+## Blame has a cost that does not show up in the report
+
+When a review looks for someone to blame, the effect does not stay inside that one case. People watch what happens to a colleague who reported a mistake, and they adjust what they are willing to say.
+
+Amy Edmondson's research in hospitals gives one of the clearest illustrations. In a study of nursing units, she expected that better teams would make fewer errors. She found the reverse: the teams rated as more effective reported more mistakes, not fewer. The most plausible explanation was not that they were making more errors, but that they were more willing to talk about them. In the unit with the most open climate, the manager described a non punitive environment as essential. In the most authoritarian unit, a nurse who had harmed a patient said the manager made her feel "on trial" (Edmondson, 1996).
+
+This is a striking finding because it turns a common assumption upside down. If you measure safety by the number of errors reported, a unit where people are afraid to speak will look like the safest unit in the building. Silence is not safety.
+
+Edmondson's later work widened the point. In a study of fifty one work teams in a manufacturing company, she found that team psychological safety, a shared belief that it is safe to take interpersonal risks, was associated with learning behaviours such as asking for help, sharing information and talking about errors, and that those learning behaviours helped explain the link between psychological safety and team performance (Edmondson, 1999). People who fear blame stop doing the things that let a team improve.
+
+For anyone responsible for safety, the practical meaning is plain. Near misses and small slips are the cheapest source of warning you will ever get. If the response to them is to find a person to blame, the supply stops, and you will be left learning only from the incidents that are too big to hide.
 
 <PullQuote>"If it could happen to anyone on the team, it is not a people problem."</PullQuote>
 
-## What changes when you do this
+## Fatigue is a good test case
 
-- **People tell you more.** If speaking up means being blamed, the next near miss will go unreported.
-- **Fixes last longer.** Retraining one person leaves the conditions exactly as they were.
-- **You see patterns.** The same kind of slip on different shifts is a design issue, not a series of coincidences.
+Fatigue shows clearly why individual blame is the wrong tool. Kecklund and Axelsson (2016), in their review of the health consequences of shift work and insufficient sleep, found that the relationship of shift work to accidents mirrors the relationship of insufficient sleep to accidents. The conditions that produce tired people, such as long runs of nights, short recovery between shifts and heavy workloads, are properties of how work is organised, not of the individuals doing it.
 
-<Callout label="In short">Treat an error as the start of the investigation, not the end of it.</Callout>
+If a tired operator makes a slip at four in the morning, the person approach asks why they were not more careful. The system approach asks why the work was arranged so that a capable person was in that state at that point in the pattern, doing that task, with that level of checking. The Health and Safety Executive's guidance on managing fatigue takes the same line, emphasising that fatigue risk needs to be managed through how work is organised and not only by relying on individuals to cope (Health and Safety Executive, 2023).
+
+This is also where the broader idea of layers of defence helps. Reason's well known Swiss cheese model pictures accidents as the result of weaknesses lining up across several layers of protection, such as design, procedures, supervision and the person at the sharp end (Reason, 1997; Reason, Hollnagel and Paries, 2006). The individual's action is often the last hole in the sequence, which is why it is the most visible. But the other holes were there first, and fixing only the last one leaves the rest in place.
+
+## Looking at what goes right as well
+
+There is a second shift in thinking that is worth bringing into any review. Erik Hollnagel (2014) has argued that safety management has concentrated almost entirely on what goes wrong, and that this misses most of what actually happens. On a normal day, the work is complicated and conditions change constantly, and it goes well mainly because people adjust what they do to fit the situation. They fill gaps in procedures, resolve conflicts between goals and spot trouble early. He called the study of this everyday adaptation Safety II.
+
+This matters for how you read a mistake. The same adjustments that keep things running on a hundred good days can, on the hundred and first, combine badly with a particular set of conditions. The person did not suddenly become careless. They did what they always do, and that day it did not work. A review that asks how people normally make the work succeed will often find more fixable weaknesses than one that asks only what went wrong this time.
 
 ## Accountability still matters
 
-None of this means nobody is responsible. It means responsibility is looked at fairly, after the conditions have been understood. Clear, consistent expectations help here, and so does being open about the difference between a genuine slip, a system that made the wrong choice easy, and a deliberate decision to break a rule.
+None of this means that nobody is responsible. It means responsibility is looked at fairly, after the conditions have been understood, and that people are held to account for the right things.
 
-A good place to begin is the next report you read. Underline every place where it says "failed to" or "did not", and ask what would have made it easier to do.
+David Marx's (2001) primer on a just culture offers a useful way to draw the lines. He distinguished three kinds of behaviour and matched each to a different response:
+
+1. **Human error.** An inadvertent slip, lapse or mistake. The appropriate response is to console the person and look at the system that made the error possible.
+2. **At risk behaviour.** A choice that increases risk where the person does not recognise the risk or believes it to be justified, often because the shortcut has become normal. The appropriate response is to coach the person and, importantly, to ask what made the behaviour seem sensible and what in the system rewards it.
+3. **Reckless behaviour.** A conscious disregard of a substantial and unjustifiable risk. This is where discipline belongs.
+
+The value of this framework is that it separates the question "what happened?" from the question "what should we do about the person?", and it places most everyday cases in the first two categories, where the fix is mostly about conditions. It also gives people a fairer deal. They can expect to be treated according to what they did and why, not according to how bad the outcome turned out to be.
+
+Consistency matters as much as the framework. If a senior person's shortcut is treated as understandable and a junior person's as a disciplinary matter, or if the response depends on the severity of the outcome, people will draw their own conclusions about whether the system is fair. They will also stop reporting.
+
+## Running a review that finds something
+
+Putting this together, a good review has a recognisable shape.
+
+### Start by gathering the story from the people involved
+
+Talk to the people who were there, early, and treat them as the best source of information about what the situation looked like. Make it clear at the start that the purpose is to understand, and be ready to demonstrate it by how you ask your questions.
+
+### Build the timeline before you form a view
+
+Lay out what happened in order, including what each person knew at each point. Mark the places where information was missing, ambiguous or in conflict. This is the discipline that guards against hindsight bias, because it keeps the focus on what was known then.
+
+### Ask the system questions
+
+For each significant action, ask a standard set of questions.
+
+1. What was the person trying to achieve, and what was competing for their attention?
+2. What information did they have, and what did they not have?
+3. Did the tools, displays or procedures help or hinder?
+4. What was the workload, staffing and time pressure?
+5. What time of day and point in the shift pattern was it, and how rested were people likely to be?
+6. Has this happened before, or nearly happened, and what happened then?
+7. Is this how the work is normally done?
+
+### Be wary of fixes that only change the person
+
+When you reach the actions, notice which ones are strong and which are weak. Retraining, reminders and new warnings placed on a procedure depend on people remembering and being at their best. Changing the design of the task, removing the opportunity for the error, adding a check that does not depend on memory, or changing the rota or workload address the cause. A useful discipline is to ask of any action in a report whether it would still work for a tired person at the end of a night.
+
+### Close the loop
+
+Tell people what was found and what has changed. The fastest way to kill reporting is to take information in and show nothing coming out. If a review finds that a particular fix cannot be made soon, say so, and explain what has been done in the meantime.
+
+## Language is part of the system
+
+Words in reports shape thinking. Phrases such as "failed to", "did not", "ignored" and "neglected" present the action as a choice the person ought to have made differently, and they carry the knowledge of the outcome back into the moment. More neutral and more useful phrasing describes what the person did and what the situation looked like, and leaves the judgement to the analysis.
+
+A simple test is to take a recent report and read it as if you were the person involved. Would you recognise your own experience in it? Would you feel the account was fair? If the answer is no, the report is probably telling you more about the reviewers than about the event.
+
+## Questions that tend to come up
+
+**"Does this mean we never discipline anyone?"** No. It means discipline is reserved for the behaviour that warrants it, and it is applied after the conditions have been understood. Marx's (2001) third category exists precisely because some choices are reckless and should be treated as such.
+
+**"Will people not take advantage if they know they will not be blamed?"** The research points the other way. Edmondson's (1996) finding was that teams with a more open climate reported more errors, which is the behaviour you want, and nothing in it suggests that openness made people less careful. What fear produces is concealment, and concealment is much harder to manage than honesty.
+
+**"Surely someone has to be responsible."** Someone does, and in most cases it is the people who control the conditions: those who design the rota, set the staffing level, write the procedure or approve the equipment. A fair review looks up the organisation as well as down it. If every review ends at the person nearest the incident, the people with the most power to prevent a repeat never see the findings.
+
+**"This takes too long."** A review that asks the system questions takes longer than one that stops at a name, but it produces actions that last. The cost of repeating the same incident, with the same conditions and a new person, is usually far higher than the cost of a proper look the first time.
+
+## Where to begin
+
+You do not need a new framework to start. Take the next report you read, or the most recent one you can find. Underline every place where it says "failed to" or "did not", and next to each one write what would have made the right action easier. Then count how many of the resulting fixes are about the person and how many are about the conditions. If the second list is short, the review has probably stopped too early.
+
+Human error is real, and it is the most reliable feature of every workplace. That is exactly why it is the place to begin an investigation, not the place to end one.

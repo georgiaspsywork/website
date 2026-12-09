@@ -76,8 +76,16 @@ export const references: Reference[] = [
     html: 'Christodoulides, G. (2016). <em>Effects of cognitive load on speech production and perception</em> [Doctoral thesis]. https://www.afcp-parole.org/doc/theses/these_GC16.pdf',
   },
   {
+    id: 'cullen1990',
+    html: 'Cullen, W. D. (1990). <em>The public inquiry into the Piper Alpha disaster</em> (Vols. 1&ndash;2). HMSO.',
+  },
+  {
     id: 'dawson1997',
     html: 'Dawson, D., &amp; Reid, K. (1997). Fatigue, alcohol and performance impairment. <em>Nature, 388</em>(6639), 235. https://doi.org/10.1038/40775',
+  },
+  {
+    id: 'dekker2014',
+    html: 'Dekker, S. (2014). <em>The field guide to understanding &lsquo;human error&rsquo;</em> (3rd ed.). Ashgate.',
   },
   {
     id: 'djupedal2025',
@@ -94,6 +102,10 @@ export const references: Reference[] = [
   {
     id: 'ebbinghaus1913',
     html: 'Ebbinghaus, H. (1913). <em>Memory: A contribution to experimental psychology</em> (H. A. Ruger &amp; C. E. Bussenius, Trans.). Teachers College, Columbia University. (Original work published 1885)',
+  },
+  {
+    id: 'edmondson1996',
+    html: 'Edmondson, A. C. (1996). Learning from mistakes is easier said than done: Group and organizational influences on the detection and correction of human error. <em>The Journal of Applied Behavioral Science, 32</em>(1), 5&ndash;28. https://doi.org/10.1177/0021886396321001',
   },
   {
     id: 'edmondson1999',
@@ -114,6 +126,10 @@ export const references: Reference[] = [
   {
     id: 'fischer2017',
     html: 'Fischer, D., Lombardi, D. A., Folkard, S., Willetts, J., &amp; Christiani, D. C. (2017). Updating the &ldquo;Risk Index&rdquo;: A systematic review and meta-analysis of occupational injuries and work schedule characteristics. <em>Chronobiology International, 34</em>(10), 1423&ndash;1438. https://doi.org/10.1080/07420528.2017.1367305',
+  },
+  {
+    id: 'fleming2024',
+    html: 'Fleming, W. J. (2024). Employee well-being outcomes from individual-level mental health interventions: Cross-sectional evidence from the United Kingdom. <em>Industrial Relations Journal, 55</em>(2), 162&ndash;182. https://doi.org/10.1111/irj.12418',
   },
   {
     id: 'fogg2009',
@@ -142,6 +158,10 @@ export const references: Reference[] = [
   {
     id: 'hse',
     html: 'Health and Safety Executive. (n.d.). <em>Fatigue</em>. Retrieved October 17, 2026, from https://www.hse.gov.uk/humanfactors/topics/fatigue.htm',
+  },
+  {
+    id: 'hse1996',
+    html: 'Health and Safety Executive. (1996). <em>Effective shift handover: A literature review</em> (OTO 96 003). HSE Books.',
   },
   {
     id: 'hse2006',
@@ -176,8 +196,16 @@ export const references: Reference[] = [
     html: 'Hull, J. T., Wright, K. P., Jr., &amp; Czeisler, C. A. (2003). The influence of subjective alertness and motivation on human performance independent of circadian and homeostatic regulation. <em>Journal of Biological Rhythms, 18</em>(4), 329&ndash;338. https://doi.org/10.1177/0748730403253584',
   },
   {
+    id: 'hulsegge2023',
+    html: 'Hulsegge, G., Coenen, P., Gascon, G. M., Pahwa, M., Greiner, B., Bohane, C., Wong, I. S., Liira, J., Riera, R., &amp; Pachito, D. V. (2023). Adapting shift work schedules for sleep quality, sleep duration, and sleepiness in shift workers. <em>Cochrane Database of Systematic Reviews, 9</em>, Article CD010639. https://doi.org/10.1002/14651858.CD010639.pub2',
+  },
+  {
     id: 'iea2000',
     html: 'International Ergonomics Association. (2000). <em>What is ergonomics?</em> https://iea.cc/about/what-is-ergonomics/',
+  },
+  {
+    id: 'kecklund2016',
+    html: 'Kecklund, G., &amp; Axelsson, J. (2016). Health consequences of shift work and insufficient sleep. <em>BMJ, 355</em>, Article i5210. https://doi.org/10.1136/bmj.i5210',
   },
   {
     id: 'keysar2002',
@@ -208,8 +236,16 @@ export const references: Reference[] = [
     html: 'Margetis, G., Ntoa, S., Antona, M., &amp; Stephanidis, C. (2021). Human-centered design of artificial intelligence. In G. Salvendy &amp; W. Karwowski (Eds.), <em>Handbook of human factors and ergonomics</em> (5th ed., pp. 1085&ndash;1106). Wiley.',
   },
   {
+    id: 'marx2001',
+    html: 'Marx, D. (2001). <em>Patient safety and the &ldquo;just culture&rdquo;: A primer for health care executives</em>. Trustees of Columbia University.',
+  },
+  {
     id: 'matre2021',
     html: 'Matre, D., Skogstad, M., Sterud, T., Nordby, K. C., Knardahl, S., Christensen, J. O., &amp; Lie, J. A. S. (2021). Safety incidents associated with extended working hours. A systematic review and meta-analysis. <em>Scandinavian Journal of Work, Environment &amp; Health, 47</em>(6), 415&ndash;424. https://doi.org/10.5271/sjweh.3958',
+  },
+  {
+    id: 'mccambridge2014',
+    html: 'McCambridge, J., Witton, J., &amp; Elbourne, D. R. (2014). Systematic review of the Hawthorne effect: New concepts are needed to study research participation effects. <em>Journal of Clinical Epidemiology, 67</em>(3), 267&ndash;277.',
   },
   {
     id: 'michie2011',
@@ -230,6 +266,10 @@ export const references: Reference[] = [
   {
     id: 'murre2015',
     html: 'Murre, J. M. J., &amp; Dros, J. (2015). Replication and analysis of Ebbinghaus&rsquo; forgetting curve. <em>PLOS ONE, 10</em>(7), Article e0120644.',
+  },
+  {
+    id: 'neilsztramko2014',
+    html: 'Neil-Sztramko, S. E., Pahwa, M., Demers, P. A., &amp; Gotay, C. C. (2014). Health-related interventions among night shift workers: A critical review of the literature. <em>Scandinavian Journal of Work, Environment &amp; Health, 40</em>(6), 543&ndash;556. https://doi.org/10.5271/sjweh.3445',
   },
   {
     id: 'nickerson1998',
@@ -262,6 +302,10 @@ export const references: Reference[] = [
   {
     id: 'reason1997',
     html: 'Reason, J. (1997). <em>Managing the risks of organizational accidents</em>. Ashgate.',
+  },
+  {
+    id: 'reason2000',
+    html: 'Reason, J. (2000). Human error: Models and management. <em>BMJ, 320</em>(7237), 768&ndash;770. https://doi.org/10.1136/bmj.320.7237.768',
   },
   {
     id: 'reason2006',
@@ -304,6 +348,10 @@ export const references: Reference[] = [
     html: 'Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L., &amp; Macnamara, B. N. (2018). To what extent and under which circumstances are growth mind-sets important to academic achievement? Two meta-analyses. <em>Psychological Science, 29</em>(4), 549&ndash;571.',
   },
   {
+    id: 'skivington2021',
+    html: 'Skivington, K., Matthews, L., Simpson, S. A., Craig, P., Baird, J., Blazeby, J. M., &hellip; Moore, L. (2021). A new framework for developing and evaluating complex interventions: Update of Medical Research Council guidance. <em>BMJ, 374</em>, Article n2061. https://doi.org/10.1136/bmj.n2061',
+  },
+  {
     id: 'sonnentag2015',
     html: 'Sonnentag, S., &amp; Fritz, C. (2015). Recovery from job stress: The stressor-detachment model as an integrative framework. <em>Journal of Organizational Behavior, 36</em>(S1), S72&ndash;S103. https://doi.org/10.1002/job.1924',
   },
@@ -312,12 +360,20 @@ export const references: Reference[] = [
     html: 'Sparto, P. J., Parnianpour, M., Reinsel, T. E., &amp; Simon, S. (1997). The effect of fatigue on multijoint kinematics, coordination, and postural stability during a repetitive lifting test. <em>Journal of Orthopaedic &amp; Sports Physical Therapy, 25</em>(1), 3&ndash;12.',
   },
   {
+    id: 'starmer2014',
+    html: 'Starmer, A. J., Spector, N. D., Srivastava, R., West, D. C., Rosenbluth, G., Allen, A. D., &hellip; Landrigan, C. P. (2014). Changes in medical errors after implementation of a handoff program. <em>The New England Journal of Medicine, 371</em>(19), 1803&ndash;1812. https://doi.org/10.1056/NEJMsa1405556',
+  },
+  {
     id: 'stevens2011',
     html: 'Stevens, R. G., Hansen, J., Costa, G., Haus, E., Kauppinen, T., Aronson, K. J., Casta&ntilde;o-Vinyals, G., Davis, S., Frings-Dresen, M. H. W., Fritschi, L., Kogevinas, M., Kogi, K., Lie, J. A., Lowden, A., Peplonska, B., Pesch, B., Pukkala, E., Schernhammer, E., Travis, R. C., &hellip; Straif, K. (2011). Considerations of circadian impact for defining &lsquo;shift work&rsquo; in cancer studies: IARC Working Group report. <em>Occupational and Environmental Medicine, 68</em>(2), 154&ndash;162. https://doi.org/10.1136/oem.2009.053512',
   },
   {
     id: 'sweller1988',
     html: 'Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. <em>Cognitive Science, 12</em>(2), 257&ndash;285. https://doi.org/10.1207/s15516709cog1202_4',
+  },
+  {
+    id: 'thabane2010',
+    html: 'Thabane, L., Ma, J., Chu, R., Cheng, J., Ismaila, A., Rios, L. P., &hellip; Goldsmith, C. H. (2010). A tutorial on pilot studies: The what, why and how. <em>BMC Medical Research Methodology, 10</em>, Article 1. https://doi.org/10.1186/1471-2288-10-1',
   },
   {
     id: 'trinkoff2011',
@@ -332,6 +388,10 @@ export const references: Reference[] = [
     html: 'Tversky, A., &amp; Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. <em>Science, 185</em>(4157), 1124&ndash;1131.',
   },
   {
+    id: 'csb2007',
+    html: 'U.S. Chemical Safety and Hazard Investigation Board. (2007). <em>Investigation report: Refinery explosion and fire, BP Texas City, Texas, March 23, 2005</em> (Report No. 2005-04-I-TX). https://www.csb.gov',
+  },
+  {
     id: 'vandongen2000',
     html: 'Van Dongen, H. P. A., &amp; Dinges, D. F. (2000). Circadian rhythms in fatigue, alertness, and performance. In M. H. Kryger, T. Roth, &amp; W. C. Dement (Eds.), <em>Principles and practice of sleep medicine</em> (3rd ed., pp. 391&ndash;399). W. B. Saunders.',
   },
@@ -342,6 +402,10 @@ export const references: Reference[] = [
   {
     id: 'vonderlin2023',
     html: 'Vonderlin, R., Schmidt, B., Biermann, M., Lyssenko, L., Heinzel-Gutenbrunner, M., Kleindienst, N., Bohus, M., &amp; M&uuml;ller, G. (2023). Improving health and reducing absence days at work: Effects of a mindfulness- and skill-based leadership intervention on supervisor and employee sick days. <em>Mindfulness, 14</em>(7), 1751&ndash;1766. https://doi.org/10.1007/s12671-023-02172-x',
+  },
+  {
+    id: 'ward2019',
+    html: 'Ward, E. M., Germolec, D., Kogevinas, M., McCormick, D., Vermeulen, R., Anisimov, V. N., &hellip; Schubauer-Berigan, M. K. (2019). Carcinogenicity of night shift work. <em>The Lancet Oncology, 20</em>(8), 1058&ndash;1059. https://doi.org/10.1016/S1470-2045(19)30455-3',
   },
   {
     id: 'whelehan2026',

@@ -1,36 +1,144 @@
 ---
 title: "Shift handover is a safety control, not a *chat*"
-dek: "The end of a shift is where information is most likely to be lost. A few small design choices make handover reliable, even when everyone is tired."
+dek: "The end of a shift is where information is most likely to be lost. The research on disasters, memory and hospital handoffs points to a few design choices that make handover reliable, even when everyone is tired."
 date: 2026-04-14
 topic: Human Factors
-readMinutes: 5
+readMinutes: 13
 image: ../../assets/images/georgia-autumn-hands-in-pockets.webp
 imageAlt: Georgia smiling outdoors in autumn, with yellow leaves on the ground and in the trees behind her
+references: ['cullen1990', 'csb2007', 'starmer2014', 'hse1996', 'keysar2002', 'endsley1995', 'murre2015', 'ebbinghaus1913', 'sweller1988', 'leroy2009', 'kecklund2016', 'akerstedt2004', 'hse2006']
 ---
 
 import Callout from '../../components/Callout.astro';
+import PullQuote from '../../components/PullQuote.astro';
+import ResourceLink from '../../components/ResourceLink.astro';
 
-Handover tends to be treated as a courtesy. Two people meet at the door, the outgoing one says what comes to mind, and the incoming one nods. Everyone is relieved to be done, or keen to get started. It feels like a conversation, so it gets run like one.
+Handover tends to be treated as a courtesy. Two people meet at the door or the desk, the person leaving says what comes to mind, and the person arriving nods. Everyone is either relieved to be finishing or keen to get started. It feels like a conversation, so it gets run like one.
 
-But handover is one of the few moments when a whole shift's worth of knowledge has to pass from one head to another. If it depends on memory and goodwill, it will fail at exactly the moments it matters.
+But handover is one of very few moments when a whole shift's worth of knowledge has to pass from one head to another, usually without the person who holds the knowledge being able to stay and check that it landed. If that transfer depends on memory and goodwill, it will fail at the moments it matters most. And when it fails, nothing visibly goes wrong in the room where it happened. The consequences arrive an hour or two later, for someone who never heard.
 
-## Why handover goes wrong
+This article looks at what major investigations have found about handover, why the human mind makes it harder than it looks, what the evidence says about improving it, and how to design a handover that still works at the end of a long run of nights.
 
-The person leaving is at their most tired and most distracted. The person arriving has not yet seen what the last eight or twelve hours looked like. Neither has much spare attention.
+## What the investigations found
 
-What gets handed over is usually the loudest thing: the breakdown, the argument, the late delivery. What gets lost is the quiet thing, such as the machine that is running slightly differently, or the job that was half-finished and put down.
+Two of the best documented industrial disasters of the last forty years have handover running through them.
 
-<Callout label="In short">Handover fails quietly. Nothing goes wrong in the room; it goes wrong two hours later, for someone who never heard.</Callout>
+On the Piper Alpha platform in 1988, a pressure safety valve on one of the condensate pumps had been removed for maintenance during the day shift. The work was not finished, and the valve was replaced by a temporary blind flange. When the night shift came on, they knew the pump had been taken out of service earlier in the day, but they believed the maintenance had not yet started. They found a permit for the pump that had not been used, and they were not aware of the separate, suspended permit for the relief valve. The pump was started without anyone on the platform understanding that its relief valve was not in place. The public inquiry led by Lord Cullen linked the lack of awareness to failures of communication at the earlier handover and to weaknesses in the permit to work system (Cullen, 1990).
 
-## Design it, don't hope for it
+The investigation into the 2005 explosion at the BP refinery in Texas City reached a similar conclusion from a different direction. The Chemical Safety and Hazard Investigation Board found that communication between shifts about the condition of equipment and the state of the unit was poor, that important instructions were not captured in the log or the start up procedure, and that the company had no requirement for shift turnover communication for its operations staff (U.S. Chemical Safety and Hazard Investigation Board, 2007).
 
-Good handover doesn't depend on people being at their best. It makes the important things hard to forget.
+Neither case is about one careless person. In both, the information existed. Someone on the previous shift knew it. The system for moving it from one person to the next was informal, depended on people remembering, and had no way of showing that the receiver had understood.
 
-1. **Use a fixed order.** The same few headings every time: what is unfinished, what is unusual, what is at risk, what is needed next.
-2. **Write the important things down.** Speaking is fast and easy to forget. A short written note can be checked later.
-3. **Let the incoming person talk back.** Asking them to say what they have understood catches gaps while the outgoing person is still there.
-4. **Protect the time.** If handover is squeezed into the last two minutes of a shift, it will be done badly however good the people are.
+The Health and Safety Executive commissioned a literature review of effective shift handover as long ago as 1996, and handover remains a recognised topic in its human factors guidance (Health and Safety Executive, 1996). The lesson that runs through the investigations and the guidance is the same: the quality of handover is largely a design question, not a question of how conscientious individual people are.
 
-## A simple test
+<Callout label="In short">Handover fails because the information has nowhere reliable to live between one person and the next. It is rarely a failure of effort or goodwill.</Callout>
 
-Ask someone who started the shift what they were told, and compare it with what the outgoing person meant to say. The gap between the two is the real handover process. It is usually where to start.
+## Why the human mind makes handover hard
+
+It is tempting to assume that handover goes wrong when people are lazy or rushed. Psychology suggests something more uncomfortable: it goes wrong even when people are conscientious, because of how memory, attention and communication work.
+
+### The person leaving knows too much to explain it well
+
+Anyone who has spent a shift inside a problem carries a rich picture of it. They know which alarm is nuisance and which is real, which colleague was sent to look at what, and why a particular job was put down halfway. That picture feels obvious to them, which is exactly the trouble.
+
+Research on communication has repeatedly found that speakers overestimate how well they have been understood. In a set of experiments by Keysar and Henly (2002), speakers who used ambiguous phrases consistently believed their listeners had understood them more often than the listeners actually had. The speakers knew what they meant, so the meaning seemed to be in the words. A handover given in shorthand, in the language of the person who lived the shift, can feel complete to the person giving it and still leave the listener with gaps they do not know they have.
+
+### The person arriving has not yet built the picture
+
+The incoming person starts with almost none of that context. Endsley's work on situation awareness describes how people build a mental model of a system in layers: first noticing what is there, then understanding what it means, then projecting what will happen next. Handover has to carry all three layers across, and the listener can only absorb so much at once. Their ability to hold new information is limited, and a stream of unstructured detail quickly exceeds it. Sweller's (1988) work on cognitive load shows how learning and problem solving suffer when the amount to be processed outstrips working memory, which is a good description of someone being told twenty things in two minutes while also looking around the room.
+
+Research on the effects of automation and being out of the loop describes a related problem. Endsley and Kiris (1995) found that people who had not been actively involved in controlling a system were slower to detect problems and slower to recover from them than people who had been. The arriving worker is, in a sense, out of the loop, and the handover is the only thing that gets them back in.
+
+### Memory fades fast
+
+Even when the incoming person does receive the information, it does not stay put. Ebbinghaus (1913) showed that memory for newly learned material drops steeply in the first hours and then levels off. Murre and Dros (2015) replicated his experiment more than a century later and found the same general shape. Spoken information with no written record is exposed to exactly that curve. A detail that seemed clear at six in the evening may be gone by midnight, particularly if the incoming person is then pulled into a series of other tasks.
+
+Attention also has a cost when people switch between tasks. Leroy (2009) found that when people move from one task to another before the first is finished, part of their attention stays behind on the unfinished work, and their performance on the next task suffers. Handover often happens in the middle of exactly this: unfinished jobs on one side, a new set of demands on the other.
+
+### Tiredness changes the odds at both ends
+
+Handover usually falls at the points of the day when alertness is lowest or when people are most keen to be elsewhere. Kecklund and Axelsson (2016), in a review that drew on dozens of meta analyses and systematic reviews, found that shift work produces mainly acute sleep loss around night shifts and early morning shifts. Models of alertness, such as the three process model described by Åkerstedt, Folkard and Portin (2004), combine time awake, time of day and recent sleep to predict how alert someone is likely to be. A handover at the end of a run of nights or at the start of an early shift sits squarely in the territory where those models predict the most strain.
+
+Put these together and the picture is clear. The person giving the handover is tired and probably overestimating how clearly they are speaking. The person receiving it is trying to build a picture from scratch while their working memory is busy. The information is spoken, so it starts fading the moment it is heard. None of that has anything to do with attitude. It is how people work.
+
+<PullQuote>"A handover that depends on everyone being at their best is a handover designed for a shift that does not exist."</PullQuote>
+
+## What the evidence says about improving it
+
+The strongest evidence on improving handover comes from healthcare, where handoffs between clinicians have been studied in detail. It is worth being clear about the limits: this is a hospital setting, and the people were doctors in training, not operators on a plant. But the underlying problem, moving critical information between tired people at a change of shift, is the same.
+
+In a large study across nine paediatric residency programmes, Starmer and colleagues (2014) introduced a standardised handoff programme. It combined a fixed structure for the verbal handoff, a written summary in a consistent format, and training and support to keep the practice going. After it was introduced, medical errors fell by 23 per cent, from 24.5 to 18.8 per 100 admissions, and preventable adverse events fell by 30 per cent, from 4.7 to 3.3 per 100 admissions. What changed was the structure of the handoff, not only the effort put into it.
+
+The structure in that study was built around a mnemonic with five parts: how ill or stable the patient is, a short summary of the patient, a list of actions to take, the situation awareness and contingency planning that the next person might need, and a final step in which the receiver summarises back what they have heard. That last step matters. It turns a one way broadcast into a two way check, and it is the point at which a gap between what was meant and what was understood has a chance of coming to light.
+
+Two cautions are worth keeping in view. First, the study was in hospitals, so the numbers should not be carried across to a warehouse, a control room or a factory. Second, it was a programme, not a single trick. The gains came from structure, training and follow through together. Even so, the logic transfers well, because it addresses each of the problems described above: a fixed order reduces the load on the listener, a written record protects against forgetting, and the read back protects against the speaker's overconfidence.
+
+## Design it, do not hope for it
+
+Good handover does not depend on people being at their best. It makes the important things hard to forget and easy to check. A few principles follow directly from the research.
+
+### Use a fixed order every time
+
+A consistent order for handover means the listener always knows what is coming, which lowers the mental load of following it. The speaker is also less likely to leave something out, because the structure asks for it. A simple set of headings is enough: what is unfinished, what is unusual, what is at risk, and what is needed next. The exact headings matter less than using the same ones every time and for every team on the site.
+
+### Put the important things in writing
+
+Speech is fast, and it fades. A short written note gives the incoming person something to return to when memory fails, and it gives the next investigation something to examine if things go wrong. The design of handover logs and job aids is a long standing concern in HSE guidance on the topic. A good log is short, has a place for each heading, and makes it obvious when a section has been left empty. A blank space that says "nothing to report" is more reassuring and more useful than no space at all.
+
+### Make the unfinished work visible
+
+Half finished jobs are where the Piper Alpha and Texas City stories both turn. A useful handover note flags every job that has been started and not completed, and says what state it was left in and who holds any permit or authority attached to it. If a piece of equipment is out of service, isolated or running outside normal conditions, that belongs at the top, not buried in a list.
+
+### Let the incoming person talk back
+
+Asking the receiver to say in their own words what they have understood, and what they will do first, catches gaps while the outgoing person is still there to fill them. It also deals directly with the overconfidence that Keysar and Henly (2002) described. This does not need to feel like a test. It can be as light as "tell me what you are going to check first", and it works because it makes the listener build the picture actively instead of receiving it passively.
+
+### Protect the time and the place
+
+If handover is squeezed into the last two minutes of a shift, it will be done badly whatever the quality of the people. Build in a defined overlap, and treat it as part of the work, not as time that belongs to neither shift. Where possible, hold it somewhere the outgoing person can point at the thing they are describing. A handover at the equipment, with the log in hand, carries far more than one at the door.
+
+### Be extra careful at the risky handovers
+
+Not every handover carries the same risk. The ones that deserve the most attention tend to be those after a long absence, between an experienced person and a newcomer, during a process upset or abnormal condition, and wherever maintenance work runs across the change of shift. In each case there is a larger gap between what the outgoing person knows and what the incoming person can reasonably be expected to infer. A short list of triggers for a fuller handover, agreed in advance, takes the guesswork out of deciding when to slow down.
+
+## Common objections
+
+Whenever handover is raised as a safety topic, a few objections tend to appear. They deserve straight answers.
+
+**"We have always done it this way and it works."** It may well work most of the time. The trouble is that handover failures are rare events with delayed consequences, so a process can fail often enough to matter and still look fine from the inside. The Piper Alpha crew had been through plenty of handovers before the one that mattered. A good test is to ask what would tell you if it were not working. If the answer is "an incident", the process is not being monitored.
+
+**"Writing things down takes too long."** A short, structured note usually takes less time than the corrective conversation that follows when something is missed. It also takes less time than most people expect, because the structure removes the effort of deciding what to say. The real question is how long you would want it to take if the information concerned a hazard you could not see.
+
+**"Our people are experienced and know the plant."** Experience helps, but it also makes shorthand more tempting and overconfidence more likely, which is the pattern in the communication research. Experienced people are also the ones most likely to be handing over to someone newer. A structure protects both sides.
+
+**"A form will just become a tick box."** That risk is real, and it is the reason the read back matters. A form that is filled in and never discussed is weak. A form that anchors a short two way conversation is strong. If the paperwork is being completed but the conversation has stopped, that is useful information about how the process is being treated.
+
+## A simple way to test your own handover
+
+You can find out a great deal about the real handover process without any new system. A short exercise, run on a few shifts, will show where the gaps are.
+
+1. **Sit in on the handover** without taking part, and note what is said and what is written down.
+2. **Ask the incoming person** an hour later what they were told, and compare it with what the outgoing person meant to say.
+3. **Look at the log** for the same period. Does it contain what the outgoing person said was important?
+4. **Check one unfinished job.** Ask whether the incoming person knows its state, who holds the permit, and what must not happen until it is complete.
+5. **Repeat at a different time of day**, including a handover at the end of a run of nights, which is where the research suggests the strain is greatest.
+
+The gap between what was meant, what was said, what was understood and what was written is the real handover process. It is usually where to start.
+
+<Callout label="Where to begin">Pick one handover that carries real risk, such as one where equipment is out of service or work spans the change of shift. Agree a fixed order, a written note and a read back, and try them for a month. Then ask the people using it what is missing.</Callout>
+
+## Handover is also a fatigue issue
+
+There is a link between handover and the wider question of how a rota is designed. If handovers regularly fall at points where people are at their least alert, or if overlap time has been cut to save cost, the rota itself is working against the process. HSE guidance on managing shift work and fatigue stresses the importance of looking at the whole pattern, not only at the hours worked (Health and Safety Executive, 2006). Shift start and end times, the length of overlap, and the pattern of nights all shape how well information can move between people.
+
+That is why the best improvements often combine two things: a better handover process, and a look at where in the rota the handovers sit. Moving a handover by half an hour, or protecting a ten minute overlap, can matter as much as any new form.
+
+If you want to see how different patterns affect alertness across the day, you can try one in the rota builder.
+
+<ResourceLink href="/resources/rota-builder" title="Build a week: the rota fatigue builder" />
+
+## The short version
+
+Handover is where a whole shift's knowledge has to cross from one person to another. The investigations into Piper Alpha and Texas City show what can happen when it does not. The research on memory, attention and communication explains why it fails even among careful people. And the best available evidence on improving it, though drawn from hospitals, suggests that structure, a written record and a read back make a measurable difference.
+
+Treat it as a safety control, and design it like one. It should work at four in the morning, at the end of a long run of nights, with two tired people who have a lot on their minds. If it does, it will work at any other time too.
