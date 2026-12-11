@@ -40,20 +40,20 @@ const verdicts = [
   title="Human factors and decision-making for shift-work operations · Georgia's PsyWork"
   description="Organisational psychologist based in Leicester and Leicestershire, working with organisations across the East Midlands and the UK. I help logistics, utilities, energy, emergency services and healthcare reduce incidents and staff turnover."
 >
-{/* Hero */}
-<Section size="none" gutter="reading" class="grid items-center gap-x-12 gap-y-10 pt-[clamp(40px,5vw,72px)] pb-[clamp(48px,5vw,72px)] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-  <div class="flex min-w-0 flex-col gap-6">
-    <h1 class="max-w-[14em] font-normal text-display-xl text-balance leading-none tracking-display">Human behaviour is predictable. So are the <PencilCircle><em>mistakes.</em></PencilCircle></h1>
-    <p class="max-w-[24em] italic text-lead-xl text-mint text-pretty leading-quote">Capable people make predictable mistakes. Once you can see the pattern, you can design it out.</p>
-    <p class="max-w-[28em] text-subtitle text-ink-soft text-pretty leading-heading">Ops teams call me when their drivers&rsquo; incidents are increasing.</p>
-    <Button href="#georgia" variant="brand" class="mt-2 self-start">About me</Button>
+{/* Hero: kept short so the next section peeks in on a laptop screen */}
+<Section size="none" gutter="reading" class="grid items-center gap-x-12 gap-y-8 pt-[clamp(24px,3vw,40px)] pb-[clamp(16px,2vw,24px)] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+  <div class="flex min-w-0 flex-col gap-4">
+    <h1 class="max-w-[14em] font-normal text-display text-balance leading-none tracking-display">Human behaviour is predictable. So are the <PencilCircle><em>mistakes.</em></PencilCircle></h1>
+    <p class="max-w-[28em] italic text-lead text-mint text-pretty leading-quote">Capable people make predictable mistakes. Once you can see the pattern, you can design it out.</p>
+    <p class="max-w-[28em] text-lead text-ink-soft text-pretty leading-heading">Ops teams call me when their drivers&rsquo; incidents are increasing.</p>
+    <Button href="#georgia" variant="brand" class="mt-1 self-start">About me</Button>
   </div>
   <div class="max-w-[360px] md:max-w-none">
-    <Photo src={heroPhoto} alt="Georgia smiling, with long brown hair, in a cream top with her hands in her pockets, standing in a sunlit autumn park" ratio="4/5" loading="eager" sizes="(min-width: 768px) 40vw, 360px" />
+    <Photo src={heroPhoto} alt="Georgia smiling, with long brown hair, in a cream top with her hands in her pockets, standing in a sunlit autumn park" loading="eager" sizes="(min-width: 768px) 40vw, 360px" class="aspect-[4/5] md:aspect-auto md:h-[clamp(240px,46vh,440px)] md:object-[50%_30%]" />
   </div>
 </Section>
 {/* How people decide */}
-<Section size="none" class="flex flex-col gap-14 py-section-sm">
+<Section size="none" class="flex flex-col gap-14 pt-6 pb-section-sm">
   <SectionHeader eyebrow="02:00 · how people decide" title="What the human brain does under pressure">
     <p class="text-xl leading-body text-ink-soft text-pretty">These are not character flaws. They are what people naturally do, and they follow patterns you can see and design around. Sources are on the <a class="border-b border-mint text-mint" href="/sources">Sources page</a>.</p>
   </SectionHeader>
