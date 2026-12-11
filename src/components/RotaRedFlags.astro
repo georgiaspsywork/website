@@ -14,7 +14,7 @@ const QUESTIONS = [
   { q: 'Do breaks come less often than every four hours, or last under 30 minutes?', why: 'Injury risk was highest when rest breaks came less often than every four hours or lasted under 30 minutes (Fischer et al., 2017).', next: 'check the breaks people actually take, not just the ones on paper.' },
   { q: 'Is overtime or shift-swapping frequent, or always the same people?', why: 'HSE says problems with overtime and shift-swapping may point to inadequate resourcing and staffing levels (HSE, n.d.).', next: 'list who picked up the extra shifts over the last month.' },
   { q: 'Do your most demanding or safety-critical tasks fall between 02:00 and 06:00?', why: 'In shift workers, accuracy at 03:00 fell most on the hardest version of a task (Galy et al., 2008). HSE says people tire more easily when work is machine-paced, complex or monotonous (HSE, n.d.).', next: 'map the highest-risk tasks against the clock, and move or double-check what you can.' },
-  { q: 'Do handovers happen at the end of long shifts, or in a rush or a noisy room?', why: 'In critical care nurses, time stress and fatigue were linked to poorer handover quality, and standardised handover tools were named as a help (Abou Hashish et al., 2023).', next: 'watch one handover at the end of a shift.' },
+  { q: 'Do handovers happen at the end of long shifts, or in a rush or a noisy room?', why: 'In critical care nurses, time stress and tiredness were linked to poorer handover quality, and standardised handover tools were named as a help (Abou Hashish et al., 2023).', next: 'watch one handover at the end of a shift.' },
   { q: 'Do people drive home after night shifts?', why: 'Night-shift workers reported driving home, some for over two hours, and traffic accidents or near misses (Moore & Ballardie, 2024).', next: 'ask people how they get home, and what happens on the drive.' },
   { q: 'Have the people who work this rota been asked how it affects them?', why: 'HSE recommends consulting employees on working hours and shift patterns (HSE, n.d.).', next: 'put the same questions to the people on every shift, not just those at head office.' },
 ];
@@ -43,7 +43,7 @@ const refs = cited.map((id) => references.find((r) => r.id === id)).filter((r) =
       <p class="text-xs tracking-label text-on-brand-muted uppercase">Your flags</p>
       <p class="text-4xl leading-heading text-white tabular-nums"><span data-count>0</span> of {QUESTIONS.length} ticked</p>
       <p class="text-lg leading-body text-on-brand text-pretty" data-result hidden>Three or more is a pattern worth looking at with the people who work it.</p>
-      <p class="text-md text-on-brand-muted">This is the first ten minutes of a fatigue review, not the whole of one.</p>
+      <p class="text-md text-on-brand-muted">This is the first ten minutes of a human factors review, not the whole of one.</p>
     </div>
 
     <div class="flex flex-col gap-4">

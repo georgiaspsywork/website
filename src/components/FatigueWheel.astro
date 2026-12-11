@@ -4,15 +4,15 @@ import Chip from './Chip.astro';
 import HiddenLeaf from './HiddenLeaf.astro';
 import { DRIVERS } from '../lib/drivers';
 
-// The 8-factor fatigue model as a wheel: tap a segment (or a name) to see what it covers. A taster only: the research itself is on the 8-factor model page. Every panel is in the page HTML; the script only shows one at a time. Data lives in src/lib/drivers.ts.
+// The 8-factor human factors model as a wheel: tap a segment (or a name) to see what it covers. A taster only: the research itself is on the 8-factor model page. Every panel is in the page HTML; the script only shows one at a time. Data lives in src/lib/drivers.ts.
 interface Props {
   eyebrow?: string;
   title?: string;
   intro?: string;
 }
 const {
-  eyebrow = '03:00 · what drives fatigue',
-  title = 'Fatigue has more than one cause',
+  eyebrow = '03:00 · what shapes performance',
+  title = 'Errors have more than one cause',
   intro = 'Working patterns are one of eight factors. Tap a segment to see what it covers.',
 } = Astro.props;
 
@@ -47,7 +47,7 @@ const segments = DRIVERS.map((d, i) => {
   </div>
 
   <div class="grid items-center gap-x-10 gap-y-6 lg:grid-cols-3">
-      <svg viewBox="0 0 400 400" class="mx-auto w-full max-w-[340px] lg:order-2" role="group" aria-label="The eight factors that drive fatigue">
+      <svg viewBox="0 0 400 400" class="mx-auto w-full max-w-[340px] lg:order-2" role="group" aria-label="The eight factors that shape safe performance">
         {
           segments.map((s, i) => (
             <g
@@ -67,7 +67,7 @@ const segments = DRIVERS.map((d, i) => {
             </g>
           ))
         }
-        <text x="200" y="192" text-anchor="middle" class="fill-ink-bright text-3xl italic">Fatigue</text>
+        <text x="200" y="192" text-anchor="middle" class="fill-ink-bright text-3xl italic">Safety</text>
         <text x="200" y="222" text-anchor="middle" class="fill-ink-bright text-3xl italic">at work</text>
       </svg>
     <div class="grid grid-cols-2 gap-2.5 lg:order-3" role="group" aria-label="Choose a factor">
@@ -87,7 +87,7 @@ const segments = DRIVERS.map((d, i) => {
               <h3 class="text-4xl leading-heading font-normal text-ink-bright">{s.title}</h3>
             </div>
             <div class="flex items-center gap-3">
-              <a class="self-start border-b border-mint text-lg text-mint" href={`/fatigue-model#${s.id}`}>See the research on this factor</a>
+              <a class="self-start border-b border-mint text-lg text-mint" href={`/human-factors-model#${s.id}`}>See the research on this factor</a>
               {s.id === 'workload' && <HiddenLeaf id="wheel" />}
             </div>
           </div>

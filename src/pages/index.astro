@@ -21,7 +21,7 @@ const checklist = [
   { title: 'Incidents cluster at the same points in the rota', body: 'Late in a night run, the third early in a row, the first shift after a changeover. Everyone has noticed. Nobody has joined it up.' },
   { title: "Good people leave shift roles and exit interviews don't say why", body: "Pay is fair and the managers are decent. The turnover keeps coming anyway, and recruitment can't keep up." },
   { title: "Sickness absence is rising and nothing you've tried has moved it", body: 'The helpline, the app, the awareness week. Nothing seems to help.' },
-  { title: "The only fatigue control is staying within the hours", body: 'The rota is compliant. That tells you nothing about how alert people are at 04:00.' },
+  { title: "The only safeguard is staying within the hours", body: 'The rota is compliant. That tells you nothing about how alert people are at 04:00.' },
   { title: 'Rota changes are made for cover, not for recovery', body: "Gaps get filled by whoever will take the extra shift, and it's usually the same few people." },
   { title: 'New systems or AI arrived and nobody checked the workload', body: "It was meant to make the job easier. On a tired night shift, it's one more thing to watch." },
 ];
@@ -30,20 +30,20 @@ const verdicts = [
   'One is common in any shift operation. Worth keeping an eye on.',
   'Two usually share a cause in how the work is designed.',
   'Three is a pattern, not bad luck. A conversation would help name it.',
-  "That's a fatigue risk worth looking at properly. It is fixable.",
-  "That's a fatigue risk worth looking at properly. It is fixable.",
+  "That's a human-factors risk worth looking at properly. It is fixable.",
+  "That's a human-factors risk worth looking at properly. It is fixable.",
   'All six. None of it is unusual, and none of it is down to your people.',
 ];
 ---
 <BaseLayout
-  title="Fatigue management for shift-work operations · Georgia's PsyWork"
-  description="Organisational psychologist based in Leicester and Leicestershire, working with organisations across the East Midlands and the UK. I help logistics, utilities, energy, emergency services and healthcare reduce fatigue-related incidents and staff turnover."
+  title="Human factors and decision-making for shift-work operations · Georgia's PsyWork"
+  description="Organisational psychologist based in Leicester and Leicestershire, working with organisations across the East Midlands and the UK. I help logistics, utilities, energy, emergency services and healthcare reduce incidents and staff turnover."
 >
 {/* Hero */}
 <Section size="none" gutter="reading" class="flex flex-col gap-8 pt-[clamp(40px,5vw,72px)] pb-[clamp(48px,5vw,72px)]">
   <div class="flex flex-col gap-6">
     <h1 class="max-w-[11em] font-normal text-display-xl text-balance leading-none tracking-display">Rested people make <em>safer</em> <PencilCircle>decisions</PencilCircle>.</h1>
-    <p class="max-w-[24em] italic text-lead-xl text-mint text-pretty leading-quote">Fatigue doesn't show on the rota. It shows in the incident log.</p>
+    <p class="max-w-[24em] italic text-lead-xl text-mint text-pretty leading-quote">Capable people make predictable mistakes. Once you can see the pattern, you can design it out.</p>
     <p class="fewer-lines flex flex-col gap-1 text-subtitle text-ink-soft leading-heading">
       <span class="fewer-line mb-3 text-ink-bright">I save money for anyone who puts drivers on the road.</span>
       <span class="fewer-line"><span class="text-mint">Fewer</span> incidents.</span>
@@ -64,8 +64,20 @@ const verdicts = [
 />
 {/* Hours awake */}
 <HoursAwake />
-{/* What drives fatigue */}
+{/* What shapes performance */}
 <FatigueWheel />
+{/* How people decide */}
+<Section size="none" class="flex flex-col gap-14 py-section-sm">
+  <SectionHeader eyebrow="03:30 · how people decide" title="What the human brain does under pressure">
+    <p class="text-xl leading-body text-ink-soft text-pretty">These are not character flaws. They are what people naturally do, and they follow patterns you can see and design around. Sources are on the <a class="border-b border-mint text-mint" href="/sources">Sources page</a>.</p>
+  </SectionHeader>
+  <StepGrid>
+    <Step variant="number" stamp="01" title="Shortcuts that usually work">The brain uses rules of thumb because they are quick and usually right. Their errors are not random: they can be described, and predicted (Sunstein, 2002). In one driving study, raising speed from 25 to 40 km/h was judged to raise accident risk by 61%. The empirical rise is about 150% (Svenson et al., 2018).</Step>
+    <Step variant="number" stamp="02" title="False alarms and misses">Every alarm trades one error for another. Act when nothing is wrong, and people stop trusting it. Ignore it when something is wrong, and you get an incident. Statisticians call these type I and type II errors (Banerjee et al., 2009). In one reported accident, a radiation alarm sounded several times and was ignored, partly because it had a history of false alarms (Reason, 1995).</Step>
+    <Step variant="number" stamp="03" title="Pressure and overconfidence">Time pressure is considered one of the most hazardous parts of emergency driving, and experienced drivers can be overconfident (Hsiao et al., 2018). Expertise does not make anyone immune to bias, and willpower does not remove it (Dror, 2020).</Step>
+    <Step variant="number" stamp="04" title="Unfinished jobs stay open">When people switch from one task to another before the first is finished, part of their attention stays stuck on it (Leroy, 2009). You would not ask a muscle for full effort again and again with no recovery. Attention and decision-making do their best work when recovery is planned in.</Step>
+  </StepGrid>
+</Section>
 {/* What the research says */}
 <Section tone="deep" class="flex flex-col gap-14">
   <SectionHeader eyebrow="05:00 · what the research says" title="What the evidence says about shift timing and length" tone="amber">
@@ -82,10 +94,10 @@ const verdicts = [
 {/* Three pressures */}
 <Section size="none" class="flex flex-col gap-14 pt-section-sm pb-section">
   <SectionHeader eyebrow="04:00 · what sits underneath" title="Three pressures, one cost">
-    <p class="text-ink-soft text-xl text-pretty leading-body">Fatigue Management, Change Management and AI Transformation are three interconnected pressures reshaping how people experience work and why they leave.</p>
+    <p class="text-ink-soft text-xl text-pretty leading-body">Human Factors, Change Management and AI Transformation are three interconnected pressures reshaping how people experience work and why they leave.</p>
   </SectionHeader>
   <StepGrid>
-    <Step variant="number" stamp="01" title="Fatigue">Shift length, rotation and recovery time, and what they do to attention and judgement on the floor.</Step>
+    <Step variant="number" stamp="01" title="Human factors">Shift length, rotation and recovery time, and what they do to attention and judgement on the floor.</Step>
     <Step variant="number" stamp="02" title="Change">New systems, new rotas and restructures land on people who are already tired. How it's done decides who stays.</Step>
     <Step variant="number" stamp="03" title="AI">Automation shifts workload and decision-making. I look at where it helps tired teams, and where it quietly adds risk.</Step>
   </StepGrid>
@@ -115,7 +127,7 @@ const verdicts = [
   </h2>
   <div class="flex flex-wrap items-center gap-4">
     <Button href={site.calendly} target="_blank" variant="brand" class="flex-none text-warm hover:text-warm">Book a Meeting</Button>
-    <span class="text-md text-soft">I help organisations in logistics, utilities, energy, emergency services and healthcare reduce fatigue-related incidents and staff turnover.</span>
+    <span class="text-md text-soft">I help organisations in logistics, utilities, energy, emergency services and healthcare reduce incidents and staff turnover.</span>
   </div>
 </Section>
 {/* Note from Georgia */}
@@ -124,7 +136,7 @@ const verdicts = [
   <Photo slot="aside" src={headshot} alt="Georgia laughing outdoors among golden autumn leaves, in a long black coat" ratio="4/5" sizes="200px" class="max-w-[200px]" />
   <div class="flex flex-col gap-5.5 text-ink-soft text-2xl leading-loose">
     <p class="text-lead-xl leading-quote text-ink italic text-pretty">&ldquo;I kept meeting capable people who were being blamed for mistakes that the design of their work made almost inevitable.&rdquo;</p>
-    <p>I help organisations reduce staff turnover and sickness absence by fixing the work conditions that drive burnout, fatigue, and misuse of AI.</p>
+    <p>I help organisations reduce staff turnover and sickness absence by fixing the work conditions that drive burnout, tiredness and misuse of AI.</p>
     <div class="flex flex-col gap-1.5">
       <p class="italic text-4xl text-prose">Georgia Hodkinson GMBPsS</p>
       <p class="text-lg leading-body text-soft">Organisational psychologist with nine years&rsquo; experience, working with shift workers and high-risk sectors across the UK, including logistics, energy, emergency services and healthcare. MSc Occupational Psychology; Graduate Member of the British Psychological Society. <HiddenLeaf id="home" /></p>

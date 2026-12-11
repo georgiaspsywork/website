@@ -11,32 +11,32 @@ import headshot from '../assets/images/georgia-red-dress-brick-window.webp';
 const services = [
   {
     id: 'leader-assessment',
-    title: 'Fatigue Consultation',
-    summary: 'A one-hour in-depth discussion with senior leaders about the fatigue concerns they are facing, with verbal advice.',
-    what: 'A one-hour, in-depth discussion with senior leaders about what the organisation is facing with fatigue, with verbal advice. £120.',
+    title: 'Human Factors Consultation',
+    summary: 'A one-hour in-depth discussion with senior leaders about the human-performance concerns they are facing, with verbal advice.',
+    what: 'A one-hour, in-depth discussion with senior leaders about what the organisation is facing with errors, attention and decision-making, with verbal advice. £120.',
     listLabel: '',
     list: [],
     link: { label: 'Book a conversation', href: '/contact' },
   },
   {
     id: 'diagnostic',
-    title: 'Fatigue Risk Diagnostic',
-    summary: "For organisations that suspect fatigue is a problem but don't know exactly where or why.",
-    what: 'A structured assessment of fatigue risk across your operation.',
+    title: 'Human Factors Diagnostic',
+    summary: "For organisations that suspect human error is a problem but don't know exactly where or why.",
+    what: 'A structured assessment of human-performance risk across your operation.',
     listLabel: 'Includes',
     list: [
-      'Workforce fatigue survey',
+      'Workforce survey',
       'Stakeholder interviews and focus groups',
       'Working-pattern review',
       'Incident, absence and overtime data review',
-      'Assessment against my 8-factor fatigue model',
+      'Assessment against my 8-factor human factors model',
       'Risk hotspots and prioritised recommendations',
     ],
   },
   {
     id: 'audit',
-    title: 'Fatigue Audit',
-    summary: 'For organisations wanting a deeper assessment of how fatigue is being controlled.',
+    title: 'Human Factors Audit',
+    summary: 'For organisations wanting a deeper assessment of how human-performance risk is being controlled.',
     what: 'I review the system, looking at rota design, actual hours, overtime, on-call activity, recovery, workload, staffing, handovers, reporting, escalation, culture, incident investigation and management.',
     listLabel: 'Output',
     list: ['Audit with a red, amber or green rating scale', 'Risk register', 'Control gaps', 'Improvement roadmap'],
@@ -58,9 +58,9 @@ const services = [
   },
   {
     id: 'training',
-    title: 'Fatigue & Manager Training',
-    summary: 'Managing fatigue in operational teams. Managers learn how to identify fatigue risk, have fatigue conversations and escalate concerns.',
-    what: 'Managers learn how to identify fatigue risk, have fatigue conversations, assess immediate operational risk, respond after disrupted on-call nights, escalate concerns, understand their responsibilities and distinguish individual tiredness from systemic fatigue risk.',
+    title: 'Human Factors Manager Training',
+    summary: 'Managing attention, decisions and error in operational teams. Managers learn how to spot risk, have the conversation and escalate concerns.',
+    what: 'Managers learn how to identify human-performance risk, have those conversations, assess immediate operational risk, respond after disrupted on-call nights, escalate concerns, understand their responsibilities and distinguish individual tiredness from a system-level risk.',
     listLabel: 'Three levels',
     list: ['Frontline awareness', 'Manager capability', 'Senior leader masterclass'],
   },
@@ -71,7 +71,7 @@ const services = [
     what: [
       'AI can make tasks quicker, but what happens to the person doing the work?',
       'This interactive workshop explores how AI changes the jobs, decisions and demands around it. Participants will consider what AI removes from work, what it adds, and what people may be left to manage: checking outputs, monitoring systems, learning new processes, making difficult decisions and carrying accountability.',
-      'Using practical examples and discussion, we’ll explore cognitive demand, fatigue, automation bias and what people need to use their own judgement and stay in control. Participants will leave with my Human Impact Check, a practical framework for examining demand, control, clarity, capability, capacity, accountability, security and recovery, plus questions to bring into AI planning and change conversations.',
+      'Using practical examples and discussion, we’ll explore cognitive demand, tiredness, automation bias and what people need to use their own judgement and stay in control. Participants will leave with my Human Impact Check, a practical framework for examining demand, control, clarity, capability, capacity, accountability, security and recovery, plus questions to bring into AI planning and change conversations.',
       'The focus is on understanding the work people will experience and designing AI-enabled change with that human impact in view.',
     ],
     listLabel: "My Human Impact Check looks at",
@@ -82,18 +82,18 @@ const services = [
 ---
 
 <BaseLayout
-  title="Fatigue and human factors services · Georgia's PsyWork"
-  description="Fatigue risk diagnostics, human factors audits, shift and on-call reviews and manager training for shift, on-call and high-demand operations."
+  title="Human factors services · Georgia's PsyWork"
+  description="Human factors diagnostics, audits, shift and on-call reviews and manager training for shift, on-call and high-demand operations."
 >
   <PageHero
     eyebrow="Services"
-    title="Fatigue &amp; human {{<em>factors.</em>}}"
-    intro="Reduce the cost of fatigue. I help organisations with shift, on-call and high-demand workers identify where fatigue is increasing the risk of incidents, errors, absence and turnover, and redesign the conditions creating it."
+    title="Decisions, attention &amp; human {{<em>factors.</em>}}"
+    intro="Reduce the cost of human error. I help organisations with shift, on-call and high-demand workers find where lapses in attention and decision-making are increasing the risk of incidents, errors, absence and turnover, and redesign the conditions creating them."
   >
     <div class="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
       <Button href="/contact" variant="brand">Get in touch</Button>
       <Button href="#services" variant="outline">See the six services</Button>
-      <Button href="/fatigue-model" variant="underline">My 8-factor fatigue model</Button>
+      <Button href="/human-factors-model" variant="underline">My 8-factor human factors model</Button>
     </div>
   </PageHero>
 

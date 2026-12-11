@@ -4,7 +4,7 @@ import { withTerms } from '../lib/terms';
 import Eyebrow from './Eyebrow.astro';
 import { DRIVERS } from '../lib/drivers';
 
-// The 8-factor fatigue model: pick a factor, see what it covers and what the research says. Every panel is in the page HTML;
+// The 8-factor human factors model: pick a factor, see what it covers and what the research says. Every panel is in the page HTML;
 // the script only shows one at a time. Data lives in src/lib/drivers.ts.
 interface Props {
   eyebrow?: string;
@@ -14,8 +14,8 @@ interface Props {
   heading?: 'h1' | 'h2';
 }
 const {
-  eyebrow = '03:00 · what drives fatigue',
-  title = 'Fatigue has more than one cause',
+  eyebrow = '03:00 · what shapes performance',
+  title = 'Errors have more than one cause',
   intro = 'Working patterns are one of eight factors. Choose a factor to see what it covers, what the research says and how strong the evidence is.',
   heading: Heading = 'h2',
 } = Astro.props;
@@ -27,7 +27,7 @@ const {
     <Heading class="text-title-lg leading-title tracking-heading">{title}</Heading>
     <p class="text-xl leading-body text-ink-soft text-pretty">{intro}</p>
   </div>
-  <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4" role="group" aria-label="Factors that drive fatigue">
+  <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4" role="group" aria-label="Factors that shape safe performance">
     {DRIVERS.map((d, i) => <Chip pressed={i === 0} data-driver={d.id} class="flex items-center justify-center text-center">{d.label}</Chip>)}
   </div>
   <div>
@@ -65,7 +65,7 @@ const {
     };
     chips.forEach((chip) => chip.addEventListener('click', () => select(chip.dataset.driver)));
 
-    // Arriving from the Home page wheel with e.g. /fatigue-model#emotional opens that factor.
+    // Arriving from the Home page wheel with e.g. /human-factors-model#emotional opens that factor.
     const fromLink = () => {
       const id = location.hash.slice(1);
       if (!id || ![...chips].some((c) => c.dataset.driver === id)) return;

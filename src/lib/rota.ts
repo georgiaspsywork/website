@@ -1,4 +1,4 @@
-// Rota fatigue builder: data and rules. Imported by RotaBuilder.astro's <script> in the browser.
+// Rota builder: data and rules. Imported by RotaBuilder.astro's <script> in the browser.
 // Every day holds its own start and end time, so 8-hour, 12-hour, 16-hour, 9-5 and on-call patterns all work.
 // Thresholds match the "Rota red flags" check: under 11 hours between shifts, more than three nights in a row,
 // more than five days without rest, shifts over 12 hours, 55 or more hours in a week.

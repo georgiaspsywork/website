@@ -24,6 +24,10 @@ export const references: Reference[] = [
     html: 'Bakker, A. B., &amp; Demerouti, E. (2007). The Job Demands-Resources model: State of the art. <em>Journal of Managerial Psychology, 22</em>(3), 309&ndash;328. https://doi.org/10.1108/02683940710733115',
   },
   {
+    id: 'banerjee2009',
+    html: 'Banerjee, A., Chitnis, U. B., Jadhav, S. L., Bhawalkar, J. S., &amp; Chaudhury, S. (2009). Hypothesis testing, type I and type II errors. <em>Industrial Psychiatry Journal, 18</em>(2), 127&ndash;131. https://doi.org/10.4103/0972-6748.62274',
+  },
+  {
     id: 'bazazan2023',
     html: 'Bazazan, A., Noman, Y., Norouzi, H., Maleki-Ghahfarokhi, A., Sarbakhsh, P., &amp; Dianat, I. (2023). Physical and psychological job demands and fatigue experience among offshore workers. <em>Heliyon, 9</em>(6), Article e16441. https://doi.org/10.1016/j.heliyon.2023.e16441',
   },
@@ -46,6 +50,10 @@ export const references: Reference[] = [
   {
     id: 'boy2017',
     html: 'Boy, G. A. (2017). Human-centered design of complex systems: An experience-based approach. <em>Design Science, 3</em>, Article e8.',
+  },
+  {
+    id: 'brice2012',
+    html: 'Brice, J. H., Studnek, J. R., Bigham, B. L., Martin-Gill, C., Custalow, C. B., Hawkins, E., &amp; Morrison, L. J. (2012). EMS provider and patient safety during response and transport: Proceedings of an ambulance safety conference. <em>Prehospital Emergency Care, 16</em>(1), 3&ndash;19. https://doi.org/10.3109/10903127.2011.626106',
   },
   {
     id: 'caldwell2008',
@@ -92,6 +100,14 @@ export const references: Reference[] = [
     html: 'Djupedal, I. L. R., Harris, A., Svensen, E., Lie, S. A., Wang, A. L. H., Pallesen, S., Waage, S., Nielsen, M. B., Sunde, E., Bjorvatn, B., Holmelid, &Oslash;., &amp; Vedaa, &Oslash;. (2025). Shift schedule with fewer short daily rest periods and sickness absence among health care workers: A cluster randomized clinical trial. <em>JAMA Network Open, 8</em>(9), Article e2531568. https://doi.org/10.1001/jamanetworkopen.2025.31568',
   },
   {
+    id: 'dorner2022',
+    html: 'D&ouml;rner, D., &amp; G&uuml;ss, C. D. (2022). Human error in complex problem solving and dynamic decision making: A taxonomy of 24 errors and a theory. <em>Computers in Human Behavior Reports, 7</em>, Article 100222. https://doi.org/10.1016/j.chbr.2022.100222',
+  },
+  {
+    id: 'dror2020',
+    html: 'Dror, I. E. (2020). Cognitive and human factors in expert decision making: Six fallacies and the eight sources of bias. <em>Analytical Chemistry, 92</em>(12), 7998&ndash;8004. https://doi.org/10.1021/acs.analchem.0c00704',
+  },
+  {
     id: 'duhigg2016',
     html: 'Duhigg, C. (2016, February 25). What Google learned from its quest to build the perfect team. <em>The New York Times Magazine</em>.',
   },
@@ -104,12 +120,12 @@ export const references: Reference[] = [
     html: 'Ebbinghaus, H. (1913). <em>Memory: A contribution to experimental psychology</em> (H. A. Ruger &amp; C. E. Bussenius, Trans.). Teachers College, Columbia University. (Original work published 1885)',
   },
   {
-    id: 'edmondson1996',
-    html: 'Edmondson, A. C. (1996). Learning from mistakes is easier said than done: Group and organizational influences on the detection and correction of human error. <em>The Journal of Applied Behavioral Science, 32</em>(1), 5&ndash;28. https://doi.org/10.1177/0021886396321001',
-  },
-  {
     id: 'edmondson1999',
     html: 'Edmondson, A. (1999). Psychological safety and learning behavior in work teams. <em>Administrative Science Quarterly, 44</em>(2), 350&ndash;383.',
+  },
+  {
+    id: 'edmondson1996',
+    html: 'Edmondson, A. C. (1996). Learning from mistakes is easier said than done: Group and organizational influences on the detection and correction of human error. <em>The Journal of Applied Behavioral Science, 32</em>(1), 5&ndash;28. https://doi.org/10.1177/0021886396321001',
   },
   {
     id: 'emmons1991',
@@ -152,12 +168,12 @@ export const references: Reference[] = [
     html: 'Gander, P., Hartley, L., Powell, D., Cabon, P., Hitchcock, E., Mills, A., &amp; Popkin, S. (2011). Fatigue risk management: Organizational factors at the regulatory and industry/company level. <em>Accident Analysis &amp; Prevention, 43</em>(2), 573&ndash;590.',
   },
   {
-    id: 'gilovich1998',
-    html: 'Gilovich, T., Savitsky, K., &amp; Medvec, V. H. (1998). The illusion of transparency: Biased assessments of others&rsquo; ability to read one&rsquo;s emotional states. <em>Journal of Personality and Social Psychology, 75</em>(2), 332&ndash;346.',
+    id: 'gertman1992',
+    html: 'Gertman, D. I., Blackman, H. S., Haney, L. N., Seidler, K. S., &amp; Hahn, H. A. (1992). INTENT: A method for estimating human error probabilities for decision-based errors. <em>Reliability Engineering &amp; System Safety, 35</em>(2), 127&ndash;136.',
   },
   {
-    id: 'hse',
-    html: 'Health and Safety Executive. (n.d.). <em>Fatigue</em>. Retrieved October 17, 2026, from https://www.hse.gov.uk/humanfactors/topics/fatigue.htm',
+    id: 'gilovich1998',
+    html: 'Gilovich, T., Savitsky, K., &amp; Medvec, V. H. (1998). The illusion of transparency: Biased assessments of others&rsquo; ability to read one&rsquo;s emotional states. <em>Journal of Personality and Social Psychology, 75</em>(2), 332&ndash;346.',
   },
   {
     id: 'hse1996',
@@ -170,6 +186,10 @@ export const references: Reference[] = [
   {
     id: 'hse2023',
     html: 'Health and Safety Executive. (2023). <em>Managing fatigue in the workplace</em>.',
+  },
+  {
+    id: 'hse',
+    html: 'Health and Safety Executive. (n.d.). <em>Fatigue</em>. Retrieved October 17, 2026, from https://www.hse.gov.uk/humanfactors/topics/fatigue.htm',
   },
   {
     id: 'hinss2023',
@@ -190,6 +210,10 @@ export const references: Reference[] = [
   {
     id: 'hollnagel2014',
     html: 'Hollnagel, E. (2014). <em>Safety-I and Safety-II: The past and future of safety management</em>. Ashgate.',
+  },
+  {
+    id: 'hsiao2018',
+    html: 'Hsiao, H., Chang, J., &amp; Simeonov, P. (2018). Preventing emergency vehicle crashes: Status and challenges of human factors issues. <em>Human Factors, 60</em>(7), 1048&ndash;1072. https://doi.org/10.1177/0018720818786132',
   },
   {
     id: 'hull2003',
@@ -256,12 +280,12 @@ export const references: Reference[] = [
     html: 'Mitchell, M., Ghosh, A., &amp; Passi, S. (2026). <em>AI agents push humans out of the loop</em>. arXiv. https://arxiv.org/abs/2608.23642',
   },
   {
-    id: 'mooreede2012',
-    html: 'Moore-Ede, M. (2012). Evolution of fatigue risk management systems: The &ldquo;FRMS Evolution Pyramid&rdquo;. <em>Industrial Health, 50</em>(4), 303&ndash;306.',
-  },
-  {
     id: 'moore2024',
     html: 'Moore, S., &amp; Ballardie, R. (2024). <em>The health and safety impacts of night working</em> [Research report]. Anglia Ruskin University and University of Greenwich.',
+  },
+  {
+    id: 'mooreede2012',
+    html: 'Moore-Ede, M. (2012). Evolution of fatigue risk management systems: The &ldquo;FRMS Evolution Pyramid&rdquo;. <em>Industrial Health, 50</em>(4), 303&ndash;306.',
   },
   {
     id: 'murre2015',
@@ -298,6 +322,10 @@ export const references: Reference[] = [
   {
     id: 'reason1990',
     html: 'Reason, J. (1990). <em>Human error</em>. Cambridge University Press.',
+  },
+  {
+    id: 'reason1995',
+    html: 'Reason, J. (1995). Understanding adverse events: Human factors. <em>Quality in Health Care, 4</em>(2), 80&ndash;89.',
   },
   {
     id: 'reason1997',
@@ -366,6 +394,14 @@ export const references: Reference[] = [
   {
     id: 'stevens2011',
     html: 'Stevens, R. G., Hansen, J., Costa, G., Haus, E., Kauppinen, T., Aronson, K. J., Casta&ntilde;o-Vinyals, G., Davis, S., Frings-Dresen, M. H. W., Fritschi, L., Kogevinas, M., Kogi, K., Lie, J. A., Lowden, A., Peplonska, B., Pesch, B., Pukkala, E., Schernhammer, E., Travis, R. C., &hellip; Straif, K. (2011). Considerations of circadian impact for defining &lsquo;shift work&rsquo; in cancer studies: IARC Working Group report. <em>Occupational and Environmental Medicine, 68</em>(2), 154&ndash;162. https://doi.org/10.1136/oem.2009.053512',
+  },
+  {
+    id: 'sunstein2002',
+    html: 'Sunstein, C. R. (2002). <em>Hazardous heuristics</em> (John M. Olin Program in Law and Economics Working Paper No. 165, 2d series). University of Chicago Law School.',
+  },
+  {
+    id: 'svenson2018',
+    html: 'Svenson, O., Gonzalez, N., &amp; Eriksson, G. (2018). Different heuristics and same bias: A spectral analysis of biased judgments and individual decision rules. <em>Judgment and Decision Making, 13</em>(5), 401&ndash;412.',
   },
   {
     id: 'sweller1988',

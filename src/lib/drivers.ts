@@ -1,4 +1,4 @@
-// The 8-factor fatigue model, one entry per factor. Each finding names its study type so the strength of the evidence is visible.
+// The 8-factor human factors model, one entry per factor. Each finding names its study type so the strength of the evidence is visible.
 // Citations match the references on the Sources page.
 
 export interface Finding {
@@ -25,7 +25,7 @@ export const DRIVERS: Driver[] = [
       { text: 'After 17 hours awake, performance on a hand-eye coordination task matched a blood alcohol level of 0.05%. After 24 hours it matched about 0.10% (Dawson & Reid, 1997).', kind: 'Experiment, 40 adults' },
       { text: 'Night workers’ day sleep is often lighter, shorter and more easily disturbed, which can build a sleep debt (HSE, n.d.).', kind: 'Regulator guidance' },
       { text: 'Proper work and rest scheduling and good sleep habits are of primary importance for managing alertness (Caldwell et al., 2008).', kind: 'Review' },
-      { text: 'Most of 55 experts agreed that standard sleep hygiene advice needs tailoring for shift workers, in part because it can contradict fatigue management advice such as daytime napping. They agreed 18 tailored practices, which have not yet been tested for effectiveness (Shriane et al., 2023).', kind: 'Expert consensus (Delphi)' },
+      { text: 'Most of 55 experts agreed that standard sleep hygiene advice needs tailoring for shift workers, in part because it can contradict advice on managing tiredness, such as daytime napping. They agreed 18 tailored practices, which have not yet been tested for effectiveness (Shriane et al., 2023).', kind: 'Expert consensus (Delphi)' },
     ],
   },
   {
@@ -34,7 +34,7 @@ export const DRIVERS: Driver[] = [
     covers: 'Concentration, decision-making, task switching.',
     title: 'The work itself can tire people, not just when it happens',
     findings: [
-      { text: 'Workers are more easily fatigued when their work is machine-paced, complex or monotonous (HSE, n.d.).', kind: 'Regulator guidance' },
+      { text: 'Workers tire more easily when their work is machine-paced, complex or monotonous (HSE, n.d.).', kind: 'Regulator guidance' },
       { text: 'In shift workers, time-of-day effects on performance were larger in the more demanding task conditions. Accuracy at 03:00 fell most on the hardest version of a discrimination task (Galy et al., 2008).', kind: 'Study of shift workers' },
       { text: 'Switching from one task to another consistently slows reaction times and raises the chance of errors straight after the switch (Hinss et al., 2023, summarising earlier task-switching research).', kind: 'Background from a registered report protocol' },
       { text: 'In 34 healthy adults, task switching got worse the longer they worked on the task, mostly when working memory was also needed (Petruo et al., 2018).', kind: 'Experiment, 34 adults' },
@@ -58,7 +58,7 @@ export const DRIVERS: Driver[] = [
     title: 'Too much work for the people available',
     findings: [
       { text: 'Workload is one of the key risk factors to assess in shift work. Problems with overtime and shift-swapping may point to inadequate resourcing and staffing levels (HSE, n.d.).', kind: 'Regulator guidance' },
-      { text: 'In critical care nurses, staffing was linked to better handover quality. Time stress, and acute and chronic fatigue, were linked to poorer handover quality (Abou Hashish et al., 2023).', kind: 'Survey of 201 nurses' },
+      { text: 'In critical care nurses, staffing was linked to better handover quality. Time stress, and acute and chronic tiredness, were linked to poorer handover quality (Abou Hashish et al., 2023).', kind: 'Survey of 201 nurses' },
       { text: 'Reductions in working time were consistently associated with lower burnout, less sickness absence and better retention in healthcare, with organisational performance maintained or improved (Whelehan & Ridgway, 2026).', kind: 'Integrative review' },
     ],
   },
@@ -69,7 +69,7 @@ export const DRIVERS: Driver[] = [
     title: 'Anxiety and pressure affect safety-critical communication',
     findings: [
       { text: 'In critical care nurses, anxiety and time stress were linked to poorer handover quality (Abou Hashish et al., 2023).', kind: 'Survey of 201 nurses' },
-      { text: 'In a study of 96 ward nurses, momentary fatigue was linked to which task they were doing, how demanding and rewarding it felt, and the nurse’s level of emotional exhaustion (Fernández-Castro et al., 2017).', kind: 'Cohort study, 96 nurses' },
+      { text: 'In a study of 96 ward nurses, momentary tiredness was linked to which task they were doing, how demanding and rewarding it felt, and the nurse’s level of emotional exhaustion (Fernández-Castro et al., 2017).', kind: 'Cohort study, 96 nurses' },
     ],
   },
   {
@@ -94,9 +94,9 @@ export const DRIVERS: Driver[] = [
     covers: 'Repetitive, strenuous or prolonged activity.',
     title: 'Physical effort is part of the picture',
     findings: [
-      { text: 'Fatigue is generally considered a decline in mental or physical performance that results from prolonged exertion, sleep loss or disruption of the internal clock (HSE, n.d.).', kind: 'Regulator guidance' },
-      { text: 'Fatigue involves physical and mental dimensions, which are largely influenced by the timing of work schedules (Fischer et al., 2017).', kind: 'Meta-analysis' },
-      { text: 'Among 251 offshore workers, physical fatigue was linked only to physical demands such as awkward postures and heavy lifting, while mental fatigue was linked to both physical and psychological demands, including task interruptions and excessive work (Bazazan et al., 2023).', kind: 'Cross-sectional, 251 workers' },
+      { text: 'A decline in mental or physical performance can result from prolonged exertion, sleep loss or disruption of the internal clock (HSE, n.d.).', kind: 'Regulator guidance' },
+      { text: 'Tiredness has physical and mental dimensions, which are largely influenced by the timing of work schedules (Fischer et al., 2017).', kind: 'Meta-analysis' },
+      { text: 'Among 251 offshore workers, physical tiredness was linked only to physical demands such as awkward postures and heavy lifting, while mental tiredness was linked to both physical and psychological demands, including task interruptions and excessive work (Bazazan et al., 2023).', kind: 'Cross-sectional, 251 workers' },
       { text: 'A review of running movement suggests that when people are tired, their movements become less coordinated, so the strain falls on fewer parts of the body (Kiely, 2017).', kind: 'Mini review, running' },
       { text: 'In 12 healthy men doing repetitive lifting, a 31% fall in lifting power came with changed movement patterns and declining postural stability (Sparto et al., 1997).', kind: 'Lab study, 12 men' },
     ],
