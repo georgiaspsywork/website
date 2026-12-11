@@ -42,32 +42,15 @@ const verdicts = [
 {/* Hero */}
 <Section size="none" gutter="reading" class="flex flex-col gap-8 pt-[clamp(40px,5vw,72px)] pb-[clamp(48px,5vw,72px)]">
   <div class="flex flex-col gap-6">
-    <h1 class="max-w-[14em] font-normal text-display-xl text-balance leading-none tracking-display">Ops teams call me when their drivers&rsquo; incidents are <PencilCircle><em>increasing.</em></PencilCircle></h1>
+    <h1 class="max-w-[14em] font-normal text-display-xl text-balance leading-none tracking-display">Human behaviour is predictable. So are the <PencilCircle><em>mistakes.</em></PencilCircle></h1>
     <p class="max-w-[24em] italic text-lead-xl text-mint text-pretty leading-quote">Capable people make predictable mistakes. Once you can see the pattern, you can design it out.</p>
-    <p class="fewer-lines flex flex-col gap-1 text-subtitle text-ink-soft leading-heading">
-      <span class="fewer-line mb-3 text-ink-bright">I save money for anyone who puts drivers on the road.</span>
-      <span class="fewer-line"><span class="text-mint">Fewer</span> incidents.</span>
-      <span class="fewer-line"><span class="text-mint">Fewer</span> sick days.</span>
-      <span class="fewer-line"><span class="text-mint">Fewer</span> leavers.</span>
-    </p>
+    <p class="max-w-[28em] text-subtitle text-ink-soft text-pretty leading-heading">Ops teams call me when their drivers&rsquo; incidents are increasing.</p>
   </div>
   <Button href="#georgia" variant="brand" class="self-start">About me</Button>
 </Section>
-{/* Checklist */}
-<Checklist
-  eyebrow="02:00 · the circadian low"
-  title="Which of these sound like your operation?"
-  items={checklist}
-  verdicts={verdicts}
-  cta={{ label: 'Talk it through with me', href: site.calendly }}
-/>
-{/* Hours awake */}
-<HoursAwake />
-{/* What shapes performance */}
-<FatigueWheel />
 {/* How people decide */}
 <Section size="none" class="flex flex-col gap-14 py-section-sm">
-  <SectionHeader eyebrow="03:30 · how people decide" title="What the human brain does under pressure">
+  <SectionHeader eyebrow="02:00 · how people decide" title="What the human brain does under pressure">
     <p class="text-xl leading-body text-ink-soft text-pretty">These are not character flaws. They are what people naturally do, and they follow patterns you can see and design around. Sources are on the <a class="border-b border-mint text-mint" href="/sources">Sources page</a>.</p>
   </SectionHeader>
   <StepGrid>
@@ -77,6 +60,40 @@ const verdicts = [
     <Step variant="number" stamp="04" title="Unfinished jobs stay open">When people switch from one task to another before the first is finished, part of their attention stays stuck on it (Leroy, 2009). You would not ask a muscle for full effort again and again with no recovery. Attention and decision-making do their best work when recovery is planned in.</Step>
   </StepGrid>
 </Section>
+{/* What shapes performance */}
+<FatigueWheel />
+{/* Checklist */}
+<Checklist
+  eyebrow="03:30 · spotting the pattern"
+  title="Which of these sound like your operation?"
+  items={checklist}
+  verdicts={verdicts}
+  cta={{ label: 'Talk it through with me', href: site.calendly }}
+/>
+{/* What changes */}
+<Section gutter="reading" class="flex flex-col gap-8">
+  <Eyebrow>04:00 · what changes</Eyebrow>
+  <p class="fewer-lines flex flex-col gap-1 text-subtitle text-ink-soft leading-heading">
+    <span class="fewer-line mb-3 text-ink-bright">I save money for anyone who puts drivers on the road.</span>
+    <span class="fewer-line"><span class="text-mint">Fewer</span> incidents.</span>
+    <span class="fewer-line"><span class="text-mint">Fewer</span> sick days.</span>
+    <span class="fewer-line"><span class="text-mint">Fewer</span> leavers.</span>
+  </p>
+</Section>
+{/* Three pressures */}
+{/* Three pressures */}
+<Section size="none" class="flex flex-col gap-14 pt-section-sm pb-section">
+  <SectionHeader eyebrow="04:00 · what sits underneath" title="Three pressures, one cost">
+    <p class="text-ink-soft text-xl text-pretty leading-body">Human Factors, Change Management and AI Transformation are three interconnected pressures reshaping how people experience work and why they leave.</p>
+  </SectionHeader>
+  <StepGrid>
+    <Step variant="number" stamp="01" title="Human factors">Why capable people make predictable mistakes, and how the work, tools and conditions around them shape what they do.</Step>
+    <Step variant="number" stamp="02" title="Change">New systems, new rotas and restructures land on people who are already tired. How it's done decides who stays.</Step>
+    <Step variant="number" stamp="03" title="AI">Automation shifts workload and decision-making. I look at where it helps tired teams, and where it quietly adds risk.</Step>
+  </StepGrid>
+</Section>
+{/* Hours awake */}
+<HoursAwake />
 {/* What the research says */}
 <Section tone="deep" class="flex flex-col gap-14">
   <SectionHeader eyebrow="05:00 · what the research says" title="What the evidence says about shift timing and length" tone="amber">
@@ -87,18 +104,6 @@ const verdicts = [
   <StepGrid>
     <Step stamp="+36%" title="Night shifts">Injury risk on night shifts compared with morning shifts (Fischer et al., 2017).</Step>
     <Step stamp="+34%" title="Shifts over 12 hours">Relative risk of injury on shifts longer than 12 hours was 1.34 (Fischer et al., 2017).</Step>
-  </StepGrid>
-</Section>
-{/* Three pressures */}
-{/* Three pressures */}
-<Section size="none" class="flex flex-col gap-14 pt-section-sm pb-section">
-  <SectionHeader eyebrow="04:00 · what sits underneath" title="Three pressures, one cost">
-    <p class="text-ink-soft text-xl text-pretty leading-body">Human Factors, Change Management and AI Transformation are three interconnected pressures reshaping how people experience work and why they leave.</p>
-  </SectionHeader>
-  <StepGrid>
-    <Step variant="number" stamp="01" title="Human factors">Shift length, rotation and recovery time, and what they do to attention and judgement on the floor.</Step>
-    <Step variant="number" stamp="02" title="Change">New systems, new rotas and restructures land on people who are already tired. How it's done decides who stays.</Step>
-    <Step variant="number" stamp="03" title="AI">Automation shifts workload and decision-making. I look at where it helps tired teams, and where it quietly adds risk.</Step>
   </StepGrid>
 </Section>
 {/* Georgia */}
