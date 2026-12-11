@@ -35,19 +35,16 @@ const services = [
   },
   {
     id: 'audit',
-    title: 'Human Factors Audit',
-    summary: 'For organisations wanting a deeper assessment of how human-performance risk is being controlled.',
-    what: 'I review the system, looking at rota design, actual hours, overtime, on-call activity, recovery, workload, staffing, handovers, reporting, escalation, culture, incident investigation and management.',
+    title: 'Human Factors Audit & Rota Review',
+    summary: 'For organisations wanting a deeper assessment of how human-performance risk is being controlled, including what the rota says and what people are actually working.',
+    what: [
+      'I review the system, looking at rota design, actual hours, overtime, on-call activity, recovery, workload, staffing, handovers, reporting, escalation, culture, incident investigation and management.',
+      'I review planned versus real working patterns, then provide practical options for redesign. Particularly valuable in service operations.',
+    ],
     listLabel: 'Output',
     list: ['Audit with a red, amber or green rating scale', 'Risk register', 'Control gaps', 'Improvement roadmap'],
-  },
-  {
-    id: 'review',
-    title: 'Shift and Rota Review',
-    summary: 'What does the rota say, and what are people actually working? Then practical options for redesign.',
-    what: 'I review planned versus real working patterns, then provide practical options for redesign. Particularly valuable in service operations.',
-    listLabel: 'I look at',
-    list: [
+    extraListLabel: 'For the rota, I look at',
+    extraList: [
       'Scheduled hours and night work',
       'Consecutive duties and overtime',
       'Call-outs and sleep disruption',
@@ -92,18 +89,18 @@ const services = [
   >
     <div class="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
       <Button href="/contact" variant="brand">Get in touch</Button>
-      <Button href="#services" variant="outline">See the six services</Button>
+      <Button href="#services" variant="outline">See the five services</Button>
       <Button href="/human-factors-model" variant="underline">My 8-factor human factors model</Button>
     </div>
   </PageHero>
 
   {/* Services */}
   <Section id="services" tone="deep" class="flex scroll-mt-12 flex-col gap-14">
-    <SectionHeader eyebrow="How I can help" title="Six ways to work together" tone="amber" />
-    <div class="grid grid-cols-1 items-start gap-8 md:grid-cols-2">
+    <SectionHeader eyebrow="How I can help" title="Five ways to work together" tone="amber" />
+    <div class="grid auto-rows-fr grid-cols-1 gap-8 has-[details[open]]:auto-rows-auto has-[details[open]]:items-start md:grid-cols-2">
       {
         services.map((s, i) => (
-          <details id={s.id} class="group scroll-mt-12 rounded-sm border border-line-soft bg-surface">
+          <details id={s.id} class={`group scroll-mt-12 rounded-sm border border-line-soft bg-surface${i === services.length - 1 && services.length % 2 === 1 ? ' md:col-span-2' : ''}`}>
             <summary class="flex cursor-pointer list-none flex-col gap-4 p-[clamp(24px,3.5vw,40px)]">
               <Eyebrow tone="amber">{String(i + 1).padStart(2, '0')}</Eyebrow>
               <h3 class="text-title leading-title tracking-heading text-ink-bright">{s.title}</h3>
@@ -120,6 +117,14 @@ const services = [
                 <Eyebrow tone="soft" size="xs">{s.listLabel}</Eyebrow>
                 <ul class="flex list-none flex-col border-b border-line *:border-t *:border-line">
                   {s.list.map((item) => <li class="py-2.5 text-lg text-ink-soft">{item}</li>)}
+                </ul>
+              </div>
+              )}
+              {s.extraList && (
+              <div class="flex flex-col gap-3">
+                <Eyebrow tone="soft" size="xs">{s.extraListLabel}</Eyebrow>
+                <ul class="flex list-none flex-col border-b border-line *:border-t *:border-line">
+                  {s.extraList.map((item) => <li class="py-2.5 text-lg text-ink-soft">{item}</li>)}
                 </ul>
               </div>
               )}
