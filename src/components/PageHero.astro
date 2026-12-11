@@ -16,8 +16,8 @@ const [before, circled, after] = title.split(/\{\{|\}\}/);
 const hasImage = Astro.slots.has('image');
 ---
 
-<section class:list={['px-gutter-reading pt-[clamp(40px,5vw,64px)] pb-[clamp(40px,5vw,64px)]', hasImage ? 'grid items-center gap-x-12 gap-y-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]' : 'flex flex-col gap-5', extra]}>
-  <div class="flex min-w-0 flex-col gap-5">
+<section class:list={['px-gutter-reading', hasImage ? 'grid items-center gap-x-12 gap-y-8 pt-[clamp(24px,3vw,40px)] pb-[clamp(16px,2vw,24px)] md:min-h-[clamp(420px,39vw,500px)] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]' : 'flex flex-col gap-5 pt-[clamp(40px,5vw,64px)] pb-[clamp(40px,5vw,64px)]', extra]}>
+  <div class:list={['flex min-w-0 flex-col', hasImage ? 'gap-4' : 'gap-5']}>
     <Eyebrow>{eyebrow}</Eyebrow>
     <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
       <slot name="mark" />
@@ -28,7 +28,7 @@ const hasImage = Astro.slots.has('image');
       </h1>
       <slot name="aside" />
     </div>
-    {intro && <p class="max-w-[32em] text-lead leading-snug text-muted text-pretty">{intro}</p>}
+    {intro && <p class:list={['max-w-[32em] leading-snug text-muted text-pretty', hasImage ? 'text-xl' : 'text-lead']}>{intro}</p>}
     <slot />
   </div>
   {hasImage && <div class="max-w-[360px] md:max-w-none"><slot name="image" /></div>}
