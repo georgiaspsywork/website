@@ -3,6 +3,7 @@ import Eyebrow from './Eyebrow.astro';
 import PencilCircle from './PencilCircle.astro';
 // Opening block of a page: eyebrow, big headline (wrap a word in <em> for the italic emphasis), intro paragraph.
 // Wrap the part to circle in {{double braces}} and it gets the hand-drawn pencil circle.
+// Optional slot="image" puts a <Photo> to the right of the text on wider screens (below it on phones).
 // Optional slot="mark" puts a small logo or icon to the left of the headline; slot="aside" puts something (e.g. PencilScribble) to the right of it.
 interface Props {
   eyebrow: string;
@@ -12,19 +13,23 @@ interface Props {
 }
 const { eyebrow, title, intro, class: extra } = Astro.props;
 const [before, circled, after] = title.split(/\{\{|\}\}/);
+const hasImage = Astro.slots.has('image');
 ---
 
-<section class:list={['flex flex-col gap-5 px-gutter-reading pt-[clamp(40px,5vw,64px)] pb-[clamp(40px,5vw,64px)]', extra]}>
-  <Eyebrow>{eyebrow}</Eyebrow>
-  <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-    <slot name="mark" />
-    <h1 class="max-w-[13em] text-display leading-display font-normal tracking-display text-balance">
-      <Fragment set:html={before} />
-      {circled && <PencilCircle><Fragment set:html={circled} /></PencilCircle>}
-      {after && <Fragment set:html={after} />}
-    </h1>
-    <slot name="aside" />
+<section class:list={['px-gutter-reading pt-[clamp(40px,5vw,64px)] pb-[clamp(40px,5vw,64px)]', hasImage ? 'grid items-center gap-x-12 gap-y-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]' : 'flex flex-col gap-5', extra]}>
+  <div class="flex min-w-0 flex-col gap-5">
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+      <slot name="mark" />
+      <h1 class="max-w-[13em] text-display leading-display font-normal tracking-display text-balance">
+        <Fragment set:html={before} />
+        {circled && <PencilCircle><Fragment set:html={circled} /></PencilCircle>}
+        {after && <Fragment set:html={after} />}
+      </h1>
+      <slot name="aside" />
+    </div>
+    {intro && <p class="max-w-[32em] text-lead leading-snug text-muted text-pretty">{intro}</p>}
+    <slot />
   </div>
-  {intro && <p class="max-w-[32em] text-lead leading-snug text-muted text-pretty">{intro}</p>}
-  <slot />
+  {hasImage && <div class="max-w-[360px] md:max-w-none"><slot name="image" /></div>}
 </section>

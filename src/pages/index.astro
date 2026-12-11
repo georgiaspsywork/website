@@ -14,6 +14,7 @@ import Step from '../components/Step.astro';
 import MarginSection from '../components/MarginSection.astro';
 import Photo from '../components/Photo.astro';
 import headshot from '../assets/images/georgia-autumn-black-coat-laughing.webp';
+import heroPhoto from '../assets/images/georgia-autumn-hands-in-pockets.webp';
 import portrait from '../assets/images/georgia-workshop-portrait.webp';
 import HiddenLeaf from '../components/HiddenLeaf.astro';
 
@@ -40,13 +41,16 @@ const verdicts = [
   description="Organisational psychologist based in Leicester and Leicestershire, working with organisations across the East Midlands and the UK. I help logistics, utilities, energy, emergency services and healthcare reduce incidents and staff turnover."
 >
 {/* Hero */}
-<Section size="none" gutter="reading" class="flex flex-col gap-8 pt-[clamp(40px,5vw,72px)] pb-[clamp(48px,5vw,72px)]">
-  <div class="flex flex-col gap-6">
+<Section size="none" gutter="reading" class="grid items-center gap-x-12 gap-y-10 pt-[clamp(40px,5vw,72px)] pb-[clamp(48px,5vw,72px)] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+  <div class="flex min-w-0 flex-col gap-6">
     <h1 class="max-w-[14em] font-normal text-display-xl text-balance leading-none tracking-display">Human behaviour is predictable. So are the <PencilCircle><em>mistakes.</em></PencilCircle></h1>
     <p class="max-w-[24em] italic text-lead-xl text-mint text-pretty leading-quote">Capable people make predictable mistakes. Once you can see the pattern, you can design it out.</p>
     <p class="max-w-[28em] text-subtitle text-ink-soft text-pretty leading-heading">Ops teams call me when their drivers&rsquo; incidents are increasing.</p>
+    <Button href="#georgia" variant="brand" class="mt-2 self-start">About me</Button>
   </div>
-  <Button href="#georgia" variant="brand" class="self-start">About me</Button>
+  <div class="max-w-[360px] md:max-w-none">
+    <Photo src={heroPhoto} alt="Georgia smiling, with long brown hair, in a cream top with her hands in her pockets, standing in a sunlit autumn park" ratio="4/5" loading="eager" sizes="(min-width: 768px) 40vw, 360px" />
+  </div>
 </Section>
 {/* How people decide */}
 <Section size="none" class="flex flex-col gap-14 py-section-sm">

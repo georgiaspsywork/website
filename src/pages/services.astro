@@ -7,11 +7,12 @@ import Eyebrow from '../components/Eyebrow.astro';
 import Button from '../components/Button.astro';
 import Photo from '../components/Photo.astro';
 import headshot from '../assets/images/georgia-red-dress-brick-window.webp';
+import deskPhoto from '../assets/images/georgia-desk-checklist.webp';
 
 const services = [
   {
     id: 'leader-assessment',
-    title: 'Human Factors Consultation',
+    title: 'Consultation',
     summary: 'A one-hour in-depth discussion with senior leaders about the human-performance concerns they are facing, with verbal advice.',
     what: 'A one-hour, in-depth discussion with senior leaders about what the organisation is facing with errors, attention and decision-making, with verbal advice. £120.',
     listLabel: '',
@@ -20,7 +21,7 @@ const services = [
   },
   {
     id: 'diagnostic',
-    title: 'Human Factors Diagnostic',
+    title: 'Diagnostic',
     summary: "For organisations that suspect human error is a problem but don't know exactly where or why.",
     what: 'A structured assessment of human-performance risk across your operation.',
     listLabel: 'Includes',
@@ -35,7 +36,7 @@ const services = [
   },
   {
     id: 'audit',
-    title: 'Human Factors Audit & Rota Review',
+    title: 'Audit',
     summary: 'For organisations wanting a deeper assessment of how human-performance risk is being controlled, including what the rota says and what people are actually working.',
     what: [
       'I review the system, looking at rota design, actual hours, overtime, on-call activity, recovery, workload, staffing, handovers, reporting, escalation, culture, incident investigation and management.',
@@ -55,7 +56,7 @@ const services = [
   },
   {
     id: 'training',
-    title: 'Human Factors Manager Training',
+    title: 'Manager Training',
     summary: 'Managers are often the first to see risk and the first to hear about it. Training to spot it, talk about it, escalate it, and show people that speaking up leads somewhere.',
     what: 'Managers learn how to identify human-performance risk, have those conversations, assess immediate operational risk, respond after disrupted on-call nights, escalate concerns, understand their responsibilities and distinguish individual tiredness from a system-level risk.',
     listLabel: 'Three levels',
@@ -63,9 +64,10 @@ const services = [
   },
   {
     id: 'ai-workshop',
-    title: 'The Human Behind the AI',
+    title: 'AI Workshop',
     summary: 'What happens when AI enters an already busy human system? A workshop for organisations introducing AI, looking at what AI removes from work, what it adds, and what people are left to carry.',
     what: [
+      'The Human Behind the AI',
       'AI can make tasks quicker, but what happens to the person doing the work?',
       'This interactive workshop explores how AI changes the jobs, decisions and demands around it. Participants will consider what AI removes from work, what it adds, and what people may be left to manage: checking outputs, monitoring systems, learning new processes, making difficult decisions and carrying accountability.',
       'Using practical examples and discussion, we’ll explore cognitive demand, tiredness, automation bias and what people need to use their own judgement and stay in control. Participants will leave with my Human Impact Check, a practical framework for examining demand, control, clarity, capability, capacity, accountability, security and recovery, plus questions to bring into AI planning and change conversations.',
@@ -92,6 +94,7 @@ const services = [
       <Button href="#services" variant="outline">See the five services</Button>
       <Button href="/human-factors-model" variant="underline">My 8-factor human factors model</Button>
     </div>
+    <Photo slot="image" src={deskPhoto} alt="Georgia sitting at her desk, smiling at the camera, with a monitor showing the Georgia's PsyWork logo and a notebook beside her" ratio="4/5" loading="eager" sizes="(min-width: 768px) 40vw, 360px" class="object-[85%_50%]" />
   </PageHero>
 
   {/* Services */}
